@@ -31,3 +31,7 @@ backups/
 .vscode/
 .DS_Store
 Thumbs.db
+
+# Symfony defaults (no secrets: real values go in .env.local or environment variables)
+!backend/.env
+!backend/.env.test
