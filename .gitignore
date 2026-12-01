@@ -1,0 +1,33 @@
+# --- secrets & local env (never commit) ---
+.env
+.env.*
+!.env.example
+backend/.env.local
+backend/.env.*.local
+backend/.env.local.php
+backend/config/secrets/prod/prod.decrypt.private.php
+
+# --- dependencies & builds ---
+node_modules/
+backend/vendor/
+backend/var/
+backend/public/bundles/
+frontend/dist/
+frontend/.angular/
+frontend/out-tsc/
+
+# --- test & generated output ---
+renders/
+e2e-shots/
+test-results/
+playwright-report/
+backups/
+*.log
+*.sqlite
+*.db
+
+# --- editors / OS ---
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db

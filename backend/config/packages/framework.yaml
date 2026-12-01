@@ -1,0 +1,42 @@
+framework:
+    secret: '%env(APP_SECRET)%'
+    trusted_proxies: '%env(TRUSTED_PROXIES)%'
+    trusted_headers: ['x-forwarded-for', 'x-forwarded-proto', 'x-forwarded-host', 'x-forwarded-port']
+    http_method_override: false
+    handle_all_throwables: true
+
+    # Sessions live in the database so the API can run on several instances.
+    session:
+        handler_id: App\Session\DbSessionHandler
+        name: DEVDHIA_SID
+        cookie_httponly: true
+        cookie_samesite: strict
+        cookie_secure: auto
+        cookie_lifetime: 0
+        gc_maxlifetime: 28800 # 8 h of inactivity
+
+    rate_limiter:
+        public_leads:
+            policy: sliding_window
+            limit: 5
+            interval: '10 minutes'
+        ai_generation:
+            policy: token_bucket
+            limit: 12
+            rate: { interval: '1 minute', amount: 12 }
+        api_writes:
+            policy: sliding_window
+            limit: 120
+            interval: '1 minute'
+
+when@test:
+    framework:
+        test: true
+        session:
+            handler_id: null
+            storage_factory_id: session.storage.factory.mock_file
+        rate_limiter:
+            public_leads:
+                policy: sliding_window
+                limit: 1000
+                interval: '1 minute'

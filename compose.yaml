@@ -1,0 +1,46 @@
+# DevDhia production-like stack: PostgreSQL + Symfony API (PHP-FPM) + Angular/Nginx.
+# 1) cp .env.example .env and fill every value   2) docker compose up -d --build   3) http://localhost:8080
+# Put a TLS reverse proxy (Caddy, Traefik, Nginx) in front for HTTPS.
+services:
+  db:
+    image: postgres:17-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: devdhia
+      POSTGRES_USER: devdhia
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD in .env}
+    volumes: [pgdata:/var/lib/postgresql/data]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U devdhia -d devdhia"]
+      interval: 5s
+      retries: 20
+
+  api:
+    build: ./backend
+    restart: unless-stopped
+    depends_on:
+      db: { condition: service_healthy }
+    environment:
+      APP_ENV: prod
+      APP_SECRET: ${APP_SECRET:?set APP_SECRET}
+      APP_ENCRYPTION_KEY: ${APP_ENCRYPTION_KEY:?set APP_ENCRYPTION_KEY}
+      DATABASE_URL: postgresql://devdhia:${POSTGRES_PASSWORD}@db:5432/devdhia?serverVersion=17&charset=utf8
+      APP_ORIGINS: ${APP_ORIGINS:-http://localhost:8080}
+      TRUSTED_PROXIES: ${TRUSTED_PROXIES:-172.16.0.0/12,10.0.0.0/8,192.168.0.0/16}
+      AI_MODEL: ${AI_MODEL:-claude-opus-5-5}
+      ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
+      ADMIN_EMAIL: ${ADMIN_EMAIL:-admin@devdhia.local}
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD:?set ADMIN_PASSWORD}
+    read_only: true
+    tmpfs: [/tmp, /app/var/cache/prod/pools, /app/var/log]
+    security_opt: ["no-new-privileges:true"]
+
+  web:
+    build: ./frontend
+    restart: unless-stopped
+    depends_on: [api]
+    ports: ["8080:8080"]
+    security_opt: ["no-new-privileges:true"]
+
+volumes:
+  pgdata:

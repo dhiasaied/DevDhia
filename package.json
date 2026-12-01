@@ -1,0 +1,12 @@
+{
+  "name": "devdhia",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test:e2e": "playwright test",
+    "render:reel": "node scripts/render-reel.mjs"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.56.1"
+  }
+}

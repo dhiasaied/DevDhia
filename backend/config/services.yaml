@@ -1,0 +1,31 @@
+parameters:
+    app.data_file: '%kernel.project_dir%/data/devdhia.json'
+
+services:
+    _defaults:
+        autowire: true
+        autoconfigure: true
+        bind:
+            string $encryptionKey: '%env(APP_ENCRYPTION_KEY)%'
+            string $defaultAiModel: '%env(AI_MODEL)%'
+            $envAnthropicKey: '%env(default::ANTHROPIC_API_KEY)%'
+            string $allowedOrigins: '%env(APP_ORIGINS)%'
+            string $dataFile: '%app.data_file%'
+
+    App\:
+        resource: '../src/'
+        exclude:
+            - '../src/DependencyInjection/'
+            - '../src/Entity/'
+            - '../src/Kernel.php'
+
+    App\Service\Ai\AiClientInterface: '@App\Service\Ai\AnthropicAiClient'
+
+    App\Session\DbSessionHandler:
+        lazy: true
+
+when@test:
+    services:
+        App\Service\Ai\AiClientInterface: '@App\Tests\FakeAiClient'
+        App\Tests\FakeAiClient:
+            public: true

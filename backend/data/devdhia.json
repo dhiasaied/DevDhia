@@ -1,0 +1,1177 @@
+{
+  "departments": [
+    {
+      "id": "direction",
+      "name": "Direction",
+      "color": "#1c1f2a",
+      "target": 3,
+      "description": "PDG · CTO · COO",
+      "sort": 1
+    },
+    {
+      "id": "pmo",
+      "name": "Gestion de projet",
+      "color": "#7b4dff",
+      "target": 4,
+      "description": "4 chefs de projet / Product Owners",
+      "sort": 2
+    },
+    {
+      "id": "web",
+      "name": "Web",
+      "color": "#2f6bff",
+      "target": 11,
+      "description": "4 front-end · 5 back-end · 2 full-stack",
+      "sort": 3
+    },
+    {
+      "id": "mobile",
+      "name": "Mobile",
+      "color": "#11b5a4",
+      "target": 7,
+      "description": "2 Android · 2 iOS · 3 Flutter / React Native",
+      "sort": 4
+    },
+    {
+      "id": "desktop",
+      "name": "Desktop",
+      "color": "#4a8fb8",
+      "target": 3,
+      "description": "3 développeurs .NET, Qt ou Electron",
+      "sort": 5
+    },
+    {
+      "id": "games",
+      "name": "Jeux",
+      "color": "#e2364f",
+      "target": 7,
+      "description": "5 développeurs Unity / Unreal · 2 game designers",
+      "sort": 6
+    },
+    {
+      "id": "design",
+      "name": "Design & Art",
+      "color": "#ff8a1f",
+      "target": 6,
+      "description": "3 UI/UX · 2 artistes 2D/3D · 1 animateur",
+      "sort": 7
+    },
+    {
+      "id": "qa",
+      "name": "Tests / Qualité",
+      "color": "#e8b400",
+      "target": 4,
+      "description": "2 manuels Web & Desktop · 1 manuel Mobile & Jeux · 1 automatisation",
+      "sort": 8
+    },
+    {
+      "id": "infra",
+      "name": "Infrastructure",
+      "color": "#18a34a",
+      "target": 2,
+      "description": "1 DevOps / cloud · 1 cybersécurité",
+      "sort": 9
+    },
+    {
+      "id": "sales",
+      "name": "Marketing & ventes",
+      "color": "#e04fae",
+      "target": 2,
+      "description": "1 marketing digital · 1 commercial international",
+      "sort": 10
+    },
+    {
+      "id": "admin",
+      "name": "Administration",
+      "color": "#8a6a4f",
+      "target": 1,
+      "description": "RH, administration et suivi financier",
+      "sort": 11
+    }
+  ],
+  "rooms": [
+    {
+      "id": "direction",
+      "name": "Bureau direction",
+      "level": 3,
+      "col": 0,
+      "row": 0,
+      "cols": 2,
+      "rows": 1,
+      "departmentId": "direction",
+      "color": "#1c1f2a",
+      "props": [
+        "kpiScreen"
+      ],
+      "description": "3 bureaux, baie vitrée, grand écran KPI"
+    },
+    {
+      "id": "pmo",
+      "name": "War room PMO",
+      "level": 3,
+      "col": 2,
+      "row": 0,
+      "cols": 2,
+      "rows": 1,
+      "departmentId": "pmo",
+      "color": "#7b4dff",
+      "props": [
+        "kanban"
+      ],
+      "description": "Mur Kanban géant, roadmap, sprints"
+    },
+    {
+      "id": "pitch",
+      "name": "Salle de réunion « Pitch »",
+      "level": 3,
+      "col": 4,
+      "row": 0,
+      "cols": 2,
+      "rows": 1,
+      "departmentId": null,
+      "color": "#3a3f50",
+      "props": [
+        "ovalTable",
+        "kpiScreen"
+      ],
+      "description": "Table ovale, écran client, démo projets"
+    },
+    {
+      "id": "web",
+      "name": "Open space Web",
+      "level": 2,
+      "col": 0,
+      "row": 0,
+      "cols": 3,
+      "rows": 1,
+      "departmentId": "web",
+      "color": "#2f6bff",
+      "props": [],
+      "description": "3 îlots : Front (4), Back (5), Full-stack (2) · double écran, code qui défile"
+    },
+    {
+      "id": "mobile",
+      "name": "Labo Mobile",
+      "level": 2,
+      "col": 3,
+      "row": 0,
+      "cols": 2,
+      "rows": 1,
+      "departmentId": "mobile",
+      "color": "#11b5a4",
+      "props": [
+        "phoneWall"
+      ],
+      "description": "Mur de téléphones de test, îlots Android / iOS / cross-platform"
+    },
+    {
+      "id": "desktop",
+      "name": "Desktop",
+      "level": 2,
+      "col": 5,
+      "row": 0,
+      "cols": 1,
+      "rows": 1,
+      "departmentId": "desktop",
+      "color": "#4a8fb8",
+      "props": [
+        "wideScreens"
+      ],
+      "description": "Écrans larges, fenêtres d'app"
+    },
+    {
+      "id": "games",
+      "name": "Studio Jeux",
+      "level": 2,
+      "col": 0,
+      "row": 1,
+      "cols": 3,
+      "rows": 1,
+      "departmentId": "games",
+      "color": "#e2364f",
+      "props": [
+        "couch",
+        "levelBoard"
+      ],
+      "description": "5 postes Unity/Unreal, coin playtest (canapé + manettes), tableau level design"
+    },
+    {
+      "id": "design",
+      "name": "Atelier Design & Art",
+      "level": 2,
+      "col": 3,
+      "row": 1,
+      "cols": 2,
+      "rows": 1,
+      "departmentId": "design",
+      "color": "#ff8a1f",
+      "props": [
+        "moodboard",
+        "turntable"
+      ],
+      "description": "Tablettes graphiques, moodboards, tourne-disque d'animation"
+    },
+    {
+      "id": "qa",
+      "name": "Labo QA",
+      "level": 2,
+      "col": 5,
+      "row": 1,
+      "cols": 1,
+      "rows": 1,
+      "departmentId": "qa",
+      "color": "#e8b400",
+      "props": [
+        "bugScreen",
+        "duck"
+      ],
+      "description": "Écran « bugs ouverts », canard en caoutchouc"
+    },
+    {
+      "id": "hall",
+      "name": "Hall + logo néon",
+      "level": 1,
+      "col": 0,
+      "row": 0,
+      "cols": 2,
+      "rows": 1,
+      "departmentId": null,
+      "color": "#5a5f70",
+      "props": [
+        "neonLogo",
+        "projectsScreen"
+      ],
+      "description": "Accueil, écran « projets livrés »"
+    },
+    {
+      "id": "sales",
+      "name": "Marketing & ventes",
+      "level": 1,
+      "col": 2,
+      "row": 0,
+      "cols": 1,
+      "rows": 1,
+      "departmentId": "sales",
+      "color": "#e04fae",
+      "props": [
+        "globe"
+      ],
+      "description": "Mappemonde des clients"
+    },
+    {
+      "id": "admin",
+      "name": "Administration",
+      "level": 1,
+      "col": 3,
+      "row": 0,
+      "cols": 1,
+      "rows": 1,
+      "departmentId": "admin",
+      "color": "#8a6a4f",
+      "props": [
+        "cabinets",
+        "budgetScreen"
+      ],
+      "description": "Classeurs, écran budget"
+    },
+    {
+      "id": "infra",
+      "name": "Salle serveurs + SOC",
+      "level": 1,
+      "col": 4,
+      "row": 0,
+      "cols": 2,
+      "rows": 1,
+      "departmentId": "infra",
+      "color": "#18a34a",
+      "props": [
+        "racks",
+        "glassDoor"
+      ],
+      "description": "Baies lumineuses, écran uptime et alertes, porte vitrée verrouillée"
+    },
+    {
+      "id": "cafeteria",
+      "name": "Cafétéria & détente",
+      "level": 1,
+      "col": 0,
+      "row": 1,
+      "cols": 3,
+      "rows": 1,
+      "departmentId": null,
+      "color": "#6b4f3a",
+      "props": [
+        "babyfoot",
+        "arcade",
+        "coffee"
+      ],
+      "description": "Baby-foot, borne d'arcade du Studio Jeux, machine à café « en panne »"
+    },
+    {
+      "id": "terrace",
+      "name": "Terrasse / jardin",
+      "level": 1,
+      "col": 3,
+      "row": 1,
+      "cols": 3,
+      "rows": 1,
+      "departmentId": null,
+      "color": "#2d6a4f",
+      "props": [
+        "trees",
+        "benches"
+      ],
+      "description": "Le plan d'ouverture et de fin (boucle)"
+    }
+  ],
+  "screens": {
+    "direction": [
+      {
+        "label": "Projets en cours",
+        "value": "12"
+      },
+      {
+        "label": "CA du mois",
+        "value": "+18 %"
+      },
+      {
+        "label": "Satisfaction client",
+        "value": "4,9/5"
+      },
+      {
+        "label": "Recrutements ouverts",
+        "value": "2"
+      }
+    ],
+    "pmo": [
+      {
+        "label": "Sprint 34",
+        "value": "68 %"
+      },
+      {
+        "label": "Tickets To do / Doing / Done",
+        "value": "14 / 9 / 31"
+      },
+      {
+        "label": "Prochaine livraison",
+        "value": "J-3"
+      }
+    ],
+    "pitch": [
+      {
+        "label": "Démo client",
+        "value": "App Livrée"
+      },
+      {
+        "label": "Délai",
+        "value": "6 semaines"
+      }
+    ],
+    "web": [
+      {
+        "label": "Commits aujourd'hui",
+        "value": "147"
+      },
+      {
+        "label": "PR en revue",
+        "value": "9"
+      },
+      {
+        "label": "Déploiements",
+        "value": "4"
+      }
+    ],
+    "mobile": [
+      {
+        "label": "Builds Android / iOS",
+        "value": "✔ / ✔"
+      },
+      {
+        "label": "Note App Store",
+        "value": "★ 4,8"
+      },
+      {
+        "label": "Appareils de test",
+        "value": "23"
+      }
+    ],
+    "desktop": [
+      {
+        "label": "Version publiée",
+        "value": "3.2.0"
+      },
+      {
+        "label": "Windows / macOS / Linux",
+        "value": "✔ ✔ ✔"
+      }
+    ],
+    "games": [
+      {
+        "label": "FPS",
+        "value": "60"
+      },
+      {
+        "label": "Build de playtest",
+        "value": "#212"
+      },
+      {
+        "label": "Heatmap de niveau",
+        "value": "à jour"
+      }
+    ],
+    "design": [
+      {
+        "label": "Maquettes Figma validées",
+        "value": "18"
+      },
+      {
+        "label": "Sprites en cours",
+        "value": "7"
+      },
+      {
+        "label": "Animation",
+        "value": "24 i/s"
+      }
+    ],
+    "qa": [
+      {
+        "label": "Bugs ouverts",
+        "value": "7 → 3"
+      },
+      {
+        "label": "Tests auto",
+        "value": "1 284 ✔"
+      },
+      {
+        "label": "Couverture",
+        "value": "87 %"
+      }
+    ],
+    "infra": [
+      {
+        "label": "Uptime",
+        "value": "99,98 %"
+      },
+      {
+        "label": "Incidents",
+        "value": "0"
+      },
+      {
+        "label": "Tentatives bloquées",
+        "value": "3 412"
+      }
+    ],
+    "sales": [
+      {
+        "label": "Leads semaine",
+        "value": "41"
+      },
+      {
+        "label": "Pays clients",
+        "value": "9"
+      },
+      {
+        "label": "Devis envoyés",
+        "value": "6"
+      }
+    ],
+    "admin": [
+      {
+        "label": "Effectif",
+        "value": "50/50"
+      },
+      {
+        "label": "Budget mensuel",
+        "value": "suivi"
+      },
+      {
+        "label": "Paie",
+        "value": "✔"
+      }
+    ],
+    "hall": [
+      {
+        "label": "Projets livrés",
+        "value": "128"
+      },
+      {
+        "label": "Pays",
+        "value": "9"
+      }
+    ],
+    "cafeteria": [
+      {
+        "label": "Machine à café",
+        "value": "EN PANNE"
+      }
+    ],
+    "terrace": [
+      {
+        "label": "Météo",
+        "value": "nuit claire"
+      }
+    ]
+  },
+  "employees": [
+    {
+      "firstName": "Adam",
+      "role": "PDG",
+      "departmentId": "direction",
+      "team": "",
+      "status": "meeting",
+      "statusText": "Revue trimestrielle"
+    },
+    {
+      "firstName": "Lina",
+      "role": "CTO",
+      "departmentId": "direction",
+      "team": "",
+      "status": "review",
+      "statusText": "Valide l'architecture"
+    },
+    {
+      "firstName": "Karim",
+      "role": "COO",
+      "departmentId": "direction",
+      "team": "",
+      "status": "coding",
+      "statusText": ""
+    },
+    {
+      "firstName": "Sofia",
+      "role": "PO Web",
+      "departmentId": "pmo",
+      "team": "",
+      "status": "meeting",
+      "statusText": "Déplace un ticket"
+    },
+    {
+      "firstName": "Yassine",
+      "role": "PO Mobile",
+      "departmentId": "pmo",
+      "team": "",
+      "status": "break",
+      "statusText": "Fait la queue au café"
+    },
+    {
+      "firstName": "Emma",
+      "role": "PO Jeux",
+      "departmentId": "pmo",
+      "team": "",
+      "status": "break",
+      "statusText": ""
+    },
+    {
+      "firstName": "Omar",
+      "role": "PO Desktop & grands comptes",
+      "departmentId": "pmo",
+      "team": "",
+      "status": "coding",
+      "statusText": ""
+    },
+    {
+      "firstName": "Nour",
+      "role": "React",
+      "departmentId": "web",
+      "team": "front",
+      "status": "coding",
+      "statusText": ""
+    },
+    {
+      "firstName": "Lucas",
+      "role": "Angular",
+      "departmentId": "web",
+      "team": "front",
+      "status": "coding",
+      "statusText": ""
+    },
+    {
+      "firstName": "Inès",
+      "role": "Vue",
+      "departmentId": "web",
+      "team": "front",
+      "status": "coding",
+      "statusText": ""
+    },
+    {
+      "firstName": "Rami",
+      "role": "Intégration & perf",
+      "departmentId": "web",
+      "team": "front",
+      "status": "coding",
+      "statusText": ""
+    },
+    {
+      "firstName": "Mehdi",
+      "role": "Node.js",
+      "departmentId": "web",
+      "team": "back",
+      "status": "coding",
+      "statusText": ""
+    },
+    {
+      "firstName": "Sarah",
+      "role": "Symfony/PHP",
+      "departmentId": "web",
+      "team": "back",
+      "status": "coding",
+      "statusText": ""
+    },
+    {
+      "firstName": "Hugo",
+      "role": "Java/Spring",
+      "departmentId": "web",
+      "team": "back",
+      "status": "coding",
+      "statusText": "Migration BDD 80 %"
+    },
+    {
+      "firstName": "Amira",
+      "role": "Python/API",
+      "departmentId": "web",
+      "team": "back",
+      "status": "coding",
+      "statusText": ""
+    },
+    {
+      "firstName": "Bilel",
+      "role": "Bases de données",
+      "departmentId": "web",
+      "team": "back",
+      "status": "coding",
+      "statusText": ""
+    },
+    {
+      "firstName": "Léa",
+      "role": "Full-stack",
+      "departmentId": "web",
+      "team": "fullstack",
+      "status": "coding",
+      "statusText": ""
+    },
+    {
+      "firstName": "Anis",
+      "role": "Full-stack",
+      "departmentId": "web",
+      "team": "fullstack",
+      "status": "review",
+      "statusText": ""
+    },
+    {
+      "firstName": "Walid",
+      "role": "Android",
+      "departmentId": "mobile",
+      "team": "android",
+      "status": "coding",
+      "statusText": ""
+    },
+    {
+      "firstName": "Chloé",
+      "role": "Android",
+      "departmentId": "mobile",
+      "team": "android",
+      "status": "coding",
+      "statusText": ""
+    },
+    {
+      "firstName": "Ryan",
+      "role": "iOS",
+      "departmentId": "mobile",
+      "team": "ios",
+      "status": "coding",
+      "statusText": ""
+    },
+    {
+      "firstName": "Maya",
+      "role": "iOS",
+      "departmentId": "mobile",
+      "team": "ios",
+      "status": "coding",
+      "statusText": ""
+    },
+    {
+      "firstName": "Aziz",
+      "role": "Flutter",
+      "departmentId": "mobile",
+      "team": "cross",
+      "status": "coding",
+      "statusText": ""
+    },
+    {
+      "firstName": "Zoé",
+      "role": "React Native",
+      "departmentId": "mobile",
+      "team": "cross",
+      "status": "coding",
+      "statusText": ""
+    },
+    {
+      "firstName": "Hamza",
+      "role": "Flutter",
+      "departmentId": "mobile",
+      "team": "cross",
+      "status": "coding",
+      "statusText": ""
+    },
+    {
+      "firstName": "Tarek",
+      "role": ".NET",
+      "departmentId": "desktop",
+      "team": "",
+      "status": "coding",
+      "statusText": ""
+    },
+    {
+      "firstName": "Julie",
+      "role": "Qt/C++",
+      "departmentId": "desktop",
+      "team": "",
+      "status": "coding",
+      "statusText": ""
+    },
+    {
+      "firstName": "Nabil",
+      "role": "Electron",
+      "departmentId": "desktop",
+      "team": "",
+      "status": "coding",
+      "statusText": ""
+    },
+    {
+      "firstName": "Elias",
+      "role": "Unity",
+      "departmentId": "games",
+      "team": "dev",
+      "status": "coding",
+      "statusText": ""
+    },
+    {
+      "firstName": "Yasmine",
+      "role": "Unity",
+      "departmentId": "games",
+      "team": "dev",
+      "status": "coding",
+      "statusText": ""
+    },
+    {
+      "firstName": "Théo",
+      "role": "Unreal",
+      "departmentId": "games",
+      "team": "dev",
+      "status": "coding",
+      "statusText": "Lance le build #212"
+    },
+    {
+      "firstName": "Malek",
+      "role": "Unreal",
+      "departmentId": "games",
+      "team": "dev",
+      "status": "coding",
+      "statusText": ""
+    },
+    {
+      "firstName": "Rania",
+      "role": "Gameplay/Unity",
+      "departmentId": "games",
+      "team": "dev",
+      "status": "coding",
+      "statusText": ""
+    },
+    {
+      "firstName": "Ilyes",
+      "role": "Game designer",
+      "departmentId": "games",
+      "team": "design",
+      "status": "break",
+      "statusText": "Playtest à la manette"
+    },
+    {
+      "firstName": "Camille",
+      "role": "Level designer",
+      "departmentId": "games",
+      "team": "design",
+      "status": "coding",
+      "statusText": ""
+    },
+    {
+      "firstName": "Salma",
+      "role": "UI/UX lead",
+      "departmentId": "design",
+      "team": "uiux",
+      "status": "review",
+      "statusText": "Valide une maquette"
+    },
+    {
+      "firstName": "Noah",
+      "role": "UX research",
+      "departmentId": "design",
+      "team": "uiux",
+      "status": "break",
+      "statusText": ""
+    },
+    {
+      "firstName": "Dora",
+      "role": "UI",
+      "departmentId": "design",
+      "team": "uiux",
+      "status": "coding",
+      "statusText": ""
+    },
+    {
+      "firstName": "Farès",
+      "role": "Artiste 3D",
+      "departmentId": "design",
+      "team": "art",
+      "status": "coding",
+      "statusText": ""
+    },
+    {
+      "firstName": "Mila",
+      "role": "Artiste 2D",
+      "departmentId": "design",
+      "team": "art",
+      "status": "coding",
+      "statusText": ""
+    },
+    {
+      "firstName": "Jade",
+      "role": "Animatrice",
+      "departmentId": "design",
+      "team": "anim",
+      "status": "coding",
+      "statusText": "Anime un personnage"
+    },
+    {
+      "firstName": "Manel",
+      "role": "QA Web/Desktop",
+      "departmentId": "qa",
+      "team": "manual",
+      "status": "coding",
+      "statusText": ""
+    },
+    {
+      "firstName": "Louis",
+      "role": "QA Web/Desktop",
+      "departmentId": "qa",
+      "team": "manual",
+      "status": "coding",
+      "statusText": ""
+    },
+    {
+      "firstName": "Selim",
+      "role": "QA Mobile & Jeux",
+      "departmentId": "qa",
+      "team": "manual",
+      "status": "coding",
+      "statusText": ""
+    },
+    {
+      "firstName": "Hiba",
+      "role": "QA automatisation",
+      "departmentId": "qa",
+      "team": "auto",
+      "status": "coding",
+      "statusText": "1 284 tests ✔"
+    },
+    {
+      "firstName": "Ghassen",
+      "role": "DevOps/Cloud",
+      "departmentId": "infra",
+      "team": "",
+      "status": "coding",
+      "statusText": ""
+    },
+    {
+      "firstName": "Eya",
+      "role": "Cybersécurité",
+      "departmentId": "infra",
+      "team": "",
+      "status": "coding",
+      "statusText": "Ferme la porte vitrée"
+    },
+    {
+      "firstName": "Rim",
+      "role": "Marketing digital",
+      "departmentId": "sales",
+      "team": "",
+      "status": "coding",
+      "statusText": ""
+    },
+    {
+      "firstName": "Marc",
+      "role": "Commercial international",
+      "departmentId": "sales",
+      "team": "",
+      "status": "meeting",
+      "statusText": "Nouveau client"
+    },
+    {
+      "firstName": "Nadia",
+      "role": "RH, admin & finances",
+      "departmentId": "admin",
+      "team": "",
+      "status": "coding",
+      "statusText": ""
+    }
+  ],
+  "episodes": [
+    {
+      "number": 1,
+      "title": "Ce n'est pas un jeu vidéo",
+      "hook": "Ce n'est pas un jeu vidéo. C'est ma boîte de dev.",
+      "format": "screen",
+      "content": "Pilote : visite complète (section 07)."
+    },
+    {
+      "number": 2,
+      "title": "Comment une idée devient une app en 6 semaines",
+      "hook": "Comment une idée devient une app en 6 semaines",
+      "format": "screen",
+      "content": "On suit un ticket lumineux qui traverse le bâtiment : ventes, PO, design, dev, QA, infra, client."
+    },
+    {
+      "number": 3,
+      "title": "11 développeurs Web, 3 îlots",
+      "hook": "11 développeurs Web, 3 îlots",
+      "format": "facecam",
+      "content": "Front, back et full-stack : qui fait quoi, avec quelle stack."
+    },
+    {
+      "number": 4,
+      "title": "Le mur de 23 téléphones",
+      "hook": "Le mur de 23 téléphones",
+      "format": "facecam",
+      "content": "Labo Mobile : natif ou Flutter/RN, quand choisir quoi."
+    },
+    {
+      "number": 5,
+      "title": "On fait aussi des jeux vidéo",
+      "hook": "On fait aussi des jeux vidéo",
+      "format": "screen",
+      "content": "Studio Jeux : du croquis du game designer au build jouable."
+    },
+    {
+      "number": 6,
+      "title": "Le métier qui casse tout",
+      "hook": "Le métier qui casse tout",
+      "format": "facecam",
+      "content": "Labo QA : manuel ou automatisation, avec le bug le plus drôle trouvé."
+    },
+    {
+      "number": 7,
+      "title": "La pièce qu'on ne te montre jamais",
+      "hook": "La pièce qu'on ne te montre jamais",
+      "format": "screen",
+      "content": "Salle serveurs + SOC : 3 412 attaques bloquées cette semaine."
+    },
+    {
+      "number": 8,
+      "title": "Jarvis, rapport de DevDhia",
+      "hook": "Jarvis, rapport de DevDhia",
+      "format": "staged",
+      "content": "Plan fixe devant la TV, commande vocale, chaque département répond."
+    },
+    {
+      "number": 9,
+      "title": "Desktop n'est pas mort",
+      "hook": "Desktop n'est pas mort",
+      "format": "facecam",
+      "content": ".NET, Qt et Electron : 3 devs, des apps qui tournent partout."
+    },
+    {
+      "number": 10,
+      "title": "De la maquette au pixel",
+      "hook": "De la maquette au pixel",
+      "format": "screen",
+      "content": "Atelier Design & Art : UI/UX, 2D/3D et animation."
+    },
+    {
+      "number": 11,
+      "title": "Le toit de verre",
+      "hook": "Le toit de verre",
+      "format": "facecam",
+      "content": "Direction + war room : comment on décide quoi construire."
+    },
+    {
+      "number": 12,
+      "title": "Une journée en accéléré",
+      "hook": "Une journée en accéléré",
+      "format": "screen",
+      "content": "Timelapse 8h–19h : les personnages arrivent, codent, mangent et repartent, les lumières s'éteignent."
+    },
+    {
+      "number": 13,
+      "title": "Qui fait quoi ?",
+      "hook": "Qui fait quoi ?",
+      "format": "quiz",
+      "content": "Un personnage zoomé, « devine son métier », réponse à la fin (fait commenter)."
+    },
+    {
+      "number": 14,
+      "title": "On recrute : trouve ton bureau vide",
+      "hook": "On recrute : trouve ton bureau vide",
+      "format": "screen",
+      "content": "Un bureau vide clignote dans le bâtiment : offre d'emploi."
+    },
+    {
+      "number": 15,
+      "title": "Le bug du vendredi 18h",
+      "hook": "Le bug du vendredi 18h",
+      "format": "screen",
+      "content": "Alerte rouge, tout le bâtiment s'agite, l'équipe infra sauve la prod. C'est de l'humour."
+    },
+    {
+      "number": 16,
+      "title": "Une partie est réelle",
+      "hook": "Une partie est réelle",
+      "format": "facecam",
+      "content": "Révélation : la vraie équipe, les vrais bureaux, comparés à la maquette."
+    }
+  ],
+  "pilotShots": [
+    {
+      "start": 0,
+      "end": 2,
+      "roomId": "overview",
+      "move": "orbit",
+      "image": "Orbite rapide autour du bâtiment de nuit, 3 étages allumés, 50 petits personnages qui bougent.",
+      "voice": "Ce n'est pas un jeu vidéo.",
+      "onScreen": "CE N'EST PAS UN **JEU**"
+    },
+    {
+      "start": 2,
+      "end": 5,
+      "roomId": "hall",
+      "move": "dolly",
+      "image": "Le logo néon DEVDHIA s'allume dans le hall.",
+      "voice": "C'est ma boîte de dev : 50 personnes, 11 départements.",
+      "onScreen": "**50** PERSONNES · **11** DÉPARTEMENTS"
+    },
+    {
+      "start": 5,
+      "end": 9,
+      "roomId": "sales",
+      "move": "dolly",
+      "image": "Plongée sur le rez-de-chaussée : Rim et Marc devant la mappemonde, un point s'allume sur un pays.",
+      "voice": "En bas, les ventes ramènent le projet…",
+      "onScreen": "VENTES"
+    },
+    {
+      "start": 9,
+      "end": 13,
+      "roomId": "pmo",
+      "move": "dolly",
+      "image": "Montée au toit de verre : la war room, le Kanban se remplit, Sofia déplace un ticket.",
+      "voice": "…là-haut, les chefs de projet le découpent en tâches…",
+      "onScreen": "GESTION DE PROJET"
+    },
+    {
+      "start": 13,
+      "end": 17,
+      "roomId": "design",
+      "move": "dolly",
+      "image": "Atelier Design : Salma valide une maquette, Jade anime un personnage.",
+      "voice": "…le design le dessine…",
+      "onScreen": "DESIGN"
+    },
+    {
+      "start": 17,
+      "end": 23,
+      "roomId": "web",
+      "move": "track",
+      "image": "Travelling sur l'open space Web : 11 personnages tapent, l'écran affiche « 147 commits ».",
+      "voice": "…et onze développeurs Web le construisent.",
+      "onScreen": "**147** COMMITS AUJOURD'HUI"
+    },
+    {
+      "start": 23,
+      "end": 27,
+      "roomId": "mobile",
+      "move": "dolly",
+      "image": "Labo Mobile : le mur de téléphones s'allume en même temps.",
+      "voice": "Sept sur le mobile, Android, iOS et Flutter.",
+      "onScreen": "MOBILE"
+    },
+    {
+      "start": 27,
+      "end": 32,
+      "roomId": "games",
+      "move": "track",
+      "image": "Studio Jeux : Théo lance un build, Ilyes teste à la manette sur le canapé.",
+      "voice": "Sept qui font des jeux sur Unity et Unreal…",
+      "onScreen": "JEUX"
+    },
+    {
+      "start": 32,
+      "end": 36,
+      "roomId": "qa",
+      "move": "dolly",
+      "image": "Labo QA : « Bugs ouverts 7 → 3 », Hiba lève les bras.",
+      "voice": "…et quatre testeurs qui cassent tout avant le client.",
+      "onScreen": "QA · **0** BUG EN PROD"
+    },
+    {
+      "start": 36,
+      "end": 40,
+      "roomId": "infra",
+      "move": "dolly",
+      "image": "Salle serveurs : les baies clignotent, Eya ferme une porte vitrée.",
+      "voice": "Et au rez-de-chaussée, le cloud et la cybersécurité.",
+      "onScreen": "UPTIME **99,98 %**"
+    },
+    {
+      "start": 40,
+      "end": 44,
+      "roomId": "cafeteria",
+      "move": "fpv",
+      "image": "Cafétéria : la machine à café affiche « EN PANNE », trois persos font la queue.",
+      "voice": "Et oui… la machine à café est en panne depuis lundi.",
+      "onScreen": "☕ EN PANNE"
+    },
+    {
+      "start": 44,
+      "end": 50,
+      "roomId": "direction",
+      "move": "screen",
+      "image": "Zoom dans un écran du bureau de la direction : un vrai projet livré en démo.",
+      "voice": "Le résultat ? Ce projet-là, livré en 6 semaines.",
+      "onScreen": "LIVRÉ EN **6** SEMAINES"
+    },
+    {
+      "start": 50,
+      "end": 55,
+      "roomId": "overview",
+      "move": "pullback",
+      "image": "Dézoom vers le plan d'ouverture (boucle).",
+      "voice": "Tu as un projet ? Commente DEVDHIA et je t'envoie notre portfolio.",
+      "onScreen": "COMMENTE **DEVDHIA**"
+    }
+  ],
+  "pilotCaption": "Ce n'est pas un jeu vidéo. C'est DevDhia, notre boîte de développement 🏢\n50 personnes · 11 départements · 1 bâtiment :\n– Web (11) : front, back, full-stack\n– Mobile (7) : Android, iOS, Flutter / React Native\n– Jeux (7) : Unity, Unreal, game design\n– Design (6) · QA (4) · Desktop (3) · Infra & cyber (2)…\nQuel département tu rejoindrais ? 👇\nCommente DEVDHIA pour recevoir notre portfolio.\n#développement #startup #gamedev #flutter #webdev #buildinpublic",
+  "hookBank": [
+    "Ce n'est pas un jeu vidéo. C'est ma boîte de dev.",
+    "50 employés, et je peux tous les voir travailler d'ici.",
+    "Mes développeurs ont un meilleur bureau que moi.",
+    "Voici où on fabrique ton app, pièce par pièce.",
+    "Combien de personnes faut-il pour faire un jeu vidéo ? Sept.",
+    "J'ai mis toute ma boîte dans un seul écran."
+  ],
+  "alerts": [
+    {
+      "title": "Hiba",
+      "body": "a trouvé 1 bug que personne n'avait vu."
+    },
+    {
+      "title": "Cafétéria",
+      "body": "La machine à café est en panne depuis lundi."
+    },
+    {
+      "title": "Théo",
+      "body": "Build de playtest #212 réussi."
+    },
+    {
+      "title": "Eya",
+      "body": "3 412 tentatives bloquées par le pare-feu."
+    }
+  ]
+}
