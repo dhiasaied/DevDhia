@@ -16,10 +16,10 @@ final class PasswordPolicy extends Assert\Compound
     protected function getConstraints(array $options): array
     {
         return [
-            new Assert\Length(min: 12, max: 200, minMessage: '12 caractères minimum'),
-            new Assert\Regex('/[a-z]/', message: 'une minuscule requise'),
-            new Assert\Regex('/[A-Z]/', message: 'une majuscule requise'),
-            new Assert\Regex('/[0-9]/', message: 'un chiffre requis'),
+            new Assert\Length(min: 12, max: 200, minMessage: 'At least 12 characters.'),
+            new Assert\Regex('/[a-z]/', message: 'At least one lowercase letter.'),
+            new Assert\Regex('/[A-Z]/', message: 'At least one uppercase letter.'),
+            new Assert\Regex('/[0-9]/', message: 'At least one digit.'),
         ];
     }
 }

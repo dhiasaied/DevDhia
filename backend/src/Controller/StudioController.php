@@ -15,6 +15,7 @@ use App\Entity\Room;
 use App\Security\JsonAuthHandler;
 use App\Service\Audit;
 use App\Service\ShotRules;
+use App\Service\SiteData;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\JsonResponse;
@@ -28,19 +29,11 @@ use Symfony\Component\Security\Http\Attribute\IsGranted;
 #[Route('/api')]
 final class StudioController extends AbstractController
 {
-    public const HOOK_BANK = [
-        "Ce n'est pas un jeu vidéo. C'est ma boîte de dev.",
-        "50 employés, et je peux tous les voir travailler d'ici.",
-        'Mes développeurs ont un meilleur bureau que moi.',
-        'Voici où on fabrique ton app, pièce par pièce.',
-        'Combien de personnes faut-il pour faire un jeu vidéo ? Sept.',
-        "J'ai mis toute ma boîte dans un seul écran.",
-    ];
 
     public function __construct(private EntityManagerInterface $em, private Audit $audit) {}
 
     #[Route('/dashboard', methods: ['GET'])]
-    public function dashboard(): JsonResponse
+    public function dashboard(SiteData $site): JsonResponse
     {
         $conn = $this->em->getConnection();
         $depts = $conn->fetchAllAssociative('SELECT d.id, d.name, d.color, d.target, COUNT(e.id) AS actual FROM department d LEFT JOIN employee e ON e.department_id = d.id GROUP BY d.id, d.name, d.color, d.target, d.sort ORDER BY d.sort');
@@ -54,7 +47,7 @@ final class StudioController extends AbstractController
             'statuses' => $count('SELECT status, COUNT(*) FROM employee GROUP BY status'),
             'leads' => $count('SELECT status, COUNT(*) FROM project_lead GROUP BY status'),
             'upcoming' => array_map(fn (Episode $e) => $e->toArray(), $upcoming),
-            'hooks' => self::HOOK_BANK,
+            'hooks' => $site->hookBank(),
         ]);
     }
 
@@ -70,7 +63,7 @@ final class StudioController extends AbstractController
     #[IsGranted('ROLE_EDITOR')]
     public function updateDepartment(string $id, #[MapRequestPayload] DepartmentInput $in): JsonResponse
     {
-        $d = $this->em->find(Department::class, $id) ?? throw $this->createNotFoundException('Département introuvable');
+        $d = $this->em->find(Department::class, $id) ?? throw $this->createNotFoundException('Department not found');
         [$d->name, $d->color, $d->target, $d->description] = [trim($in->name), $in->color, $in->target, trim($in->description)];
         $this->em->flush();
         $this->audit->log('department.update', $id, (array) $in);
@@ -102,7 +95,7 @@ final class StudioController extends AbstractController
     #[IsGranted('ROLE_EDITOR')]
     public function updateEmployee(int $id, #[MapRequestPayload] EmployeeInput $in): JsonResponse
     {
-        $e = $this->em->find(Employee::class, $id) ?? throw $this->createNotFoundException('Employé introuvable');
+        $e = $this->em->find(Employee::class, $id) ?? throw $this->createNotFoundException('Team member not found');
         $e->firstName = trim($in->firstName);
         $e->role = trim($in->role);
         $e->department = $this->department($in->departmentId);
@@ -119,7 +112,7 @@ final class StudioController extends AbstractController
     #[IsGranted('ROLE_EDITOR')]
     public function deleteEmployee(int $id): Response
     {
-        $e = $this->em->find(Employee::class, $id) ?? throw $this->createNotFoundException('Employé introuvable');
+        $e = $this->em->find(Employee::class, $id) ?? throw $this->createNotFoundException('Team member not found');
         $this->em->remove($e);
         $this->em->flush();
         $this->audit->log('employee.delete', (string) $id);
@@ -129,7 +122,7 @@ final class StudioController extends AbstractController
     private function department(string $id): Department
     {
         return $this->em->find(Department::class, $id)
-            ?? throw new \Symfony\Component\HttpKernel\Exception\BadRequestHttpException('Département inconnu');
+            ?? throw new \Symfony\Component\HttpKernel\Exception\BadRequestHttpException('Unknown department');
     }
 
     /* ---------- rooms & screens ---------- */
@@ -144,7 +137,7 @@ final class StudioController extends AbstractController
     #[IsGranted('ROLE_EDITOR')]
     public function updateScreen(string $id, #[MapRequestPayload] ScreenInput $in): JsonResponse
     {
-        $r = $this->em->find(Room::class, $id) ?? throw $this->createNotFoundException('Salle introuvable');
+        $r = $this->em->find(Room::class, $id) ?? throw $this->createNotFoundException('Room not found');
         $r->metrics = array_map(fn ($m) => ['label' => trim($m->label), 'value' => trim($m->value)], $in->metrics);
         $this->em->flush();
         $this->audit->log('room.screen_update', $id, ['metrics' => $r->metrics]);
@@ -162,7 +155,7 @@ final class StudioController extends AbstractController
     #[Route('/episodes/{id}', methods: ['GET'], requirements: ['id' => '\d{1,9}'])]
     public function episode(int $id): JsonResponse
     {
-        $e = $this->em->find(Episode::class, $id) ?? throw $this->createNotFoundException('Épisode introuvable');
+        $e = $this->em->find(Episode::class, $id) ?? throw $this->createNotFoundException('Episode not found');
         return $this->json($e->toArray(true));
     }
 
@@ -170,7 +163,7 @@ final class StudioController extends AbstractController
     #[IsGranted('ROLE_EDITOR')]
     public function updateEpisode(int $id, #[MapRequestPayload] EpisodeInput $in): JsonResponse
     {
-        $e = $this->em->find(Episode::class, $id) ?? throw $this->createNotFoundException('Épisode introuvable');
+        $e = $this->em->find(Episode::class, $id) ?? throw $this->createNotFoundException('Episode not found');
         $e->title = trim($in->title);
         $e->hook = trim($in->hook);
         $e->format = $in->format;
@@ -189,17 +182,17 @@ final class StudioController extends AbstractController
     #[IsGranted('ROLE_EDITOR')]
     public function updateShots(int $id, #[MapRequestPayload] ShotsInput $in): JsonResponse
     {
-        $e = $this->em->find(Episode::class, $id) ?? throw $this->createNotFoundException('Épisode introuvable');
+        $e = $this->em->find(Episode::class, $id) ?? throw $this->createNotFoundException('Episode not found');
         $shots = array_map(fn ($s) => (array) $s, $in->shots);
         $errors = ShotRules::errors($shots);
         $rooms = array_merge(['overview'], array_map(fn (Room $r) => $r->id, $this->em->getRepository(Room::class)->findAll()));
         foreach ($shots as $i => $s) {
             if (!in_array($s['roomId'], $rooms, true)) {
-                $errors[] = ['path' => "shots.$i.roomId", 'message' => 'salle inconnue'];
+                $errors[] = ['path' => "shots.$i.roomId", 'message' => 'Unknown room.'];
             }
         }
         if ($errors) {
-            return JsonAuthHandler::error(400, 'validation_error', 'Données invalides', $errors);
+            return JsonAuthHandler::error(400, 'validation_error', 'Invalid data', $errors);
         }
         $e->replaceShots($shots);
         $this->em->flush();

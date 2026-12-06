@@ -38,8 +38,10 @@ security:
             access_denied_handler: App\Security\JsonEntryPoint
 
     access_control:
-        - { path: ^/api/(hq|health|leads$|auth/login|auth/logout|auth/session), roles: PUBLIC_ACCESS }
-        - { path: ^/api/(users|settings|audit), roles: ROLE_ADMIN }
+        - { path: ^/api/public/, roles: PUBLIC_ACCESS }
+        - { path: ^/api/health, roles: PUBLIC_ACCESS }
+        - { path: ^/api/auth/(login|logout|session|forgot-password|reset-password)$, roles: PUBLIC_ACCESS }
+        - { path: ^/api/(users|settings|audit|insights), roles: ROLE_ADMIN }
         - { path: ^/api, roles: ROLE_VIEWER }
 
 when@test:

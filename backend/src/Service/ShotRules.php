@@ -14,13 +14,13 @@ final class ShotRules
             $start = (float) $s['start'];
             $end = (float) $s['end'];
             if ($end <= $start) {
-                $errors[] = ['path' => "shots.$i.end", 'message' => 'la fin doit suivre le début'];
+                $errors[] = ['path' => "shots.$i.end", 'message' => 'The end must come after the start.'];
             }
             if ($start < $prev) {
-                $errors[] = ['path' => "shots.$i.start", 'message' => 'les plans se chevauchent'];
+                $errors[] = ['path' => "shots.$i.start", 'message' => 'Shots overlap.'];
             }
             if ($end > 180) {
-                $errors[] = ['path' => "shots.$i.end", 'message' => '180 s maximum'];
+                $errors[] = ['path' => "shots.$i.end", 'message' => '180 s maximum.'];
             }
             $prev = $end;
         }

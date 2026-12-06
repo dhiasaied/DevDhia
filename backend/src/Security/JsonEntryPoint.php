@@ -14,11 +14,11 @@ final class JsonEntryPoint implements AuthenticationEntryPointInterface, AccessD
 {
     public function start(Request $request, ?AuthenticationException $authException = null): Response
     {
-        return JsonAuthHandler::error(401, 'unauthorized', 'Authentification requise');
+        return JsonAuthHandler::error(401, 'unauthorized', 'Authentication required');
     }
 
     public function handle(Request $request, AccessDeniedException $accessDeniedException): ?Response
     {
-        return JsonAuthHandler::error(403, 'forbidden', 'Accès refusé');
+        return JsonAuthHandler::error(403, 'forbidden', 'Access denied');
     }
 }

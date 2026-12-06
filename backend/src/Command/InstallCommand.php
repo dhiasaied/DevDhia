@@ -31,6 +31,10 @@ final class InstallCommand extends Command
         private string $dataFile,
         #[Autowire('%env(ADMIN_EMAIL)%')] private string $adminEmail,
         #[Autowire('%env(default::ADMIN_PASSWORD)%')] private ?string $adminPassword,
+        private \App\Service\Settings $settings,
+        #[Autowire('%env(default::CONTACT_EMAIL)%')] private ?string $contactEmail = null,
+        #[Autowire('%env(default::CONTACT_WHATSAPP)%')] private ?string $contactWhatsapp = null,
+        #[Autowire('%env(default::CONTACT_LINKEDIN)%')] private ?string $contactLinkedin = null,
     ) {
         parent::__construct();
     }
@@ -43,6 +47,14 @@ final class InstallCommand extends Command
             $io->success('DevDhia content seeded: 11 departments, 15 rooms, 50 people, 16 episodes.');
         } else {
             $io->note('Content already present.');
+        }
+
+        // contact details: initial values from the environment, then edited in the back-office (AI settings › Contact)
+        foreach (['contact_email' => $this->contactEmail, 'contact_whatsapp' => preg_replace('/\D/', '', (string) $this->contactWhatsapp), 'contact_linkedin' => $this->contactLinkedin] as $key => $value) {
+            if ((string) $value !== '' && $this->settings->get($key) === null) {
+                $this->settings->set($key, (string) $value);
+                $io->note("Contact setting {$key} initialised from the environment.");
+            }
         }
 
         if ($this->em->getRepository(User::class)->count([]) === 0) {
@@ -93,7 +105,7 @@ final class InstallCommand extends Command
         foreach ($data['episodes'] as $i => $ep) {
             $pilot = $ep['number'] === 1;
             $e = new Episode($ep['number'], $ep['title'], $ep['hook'], $ep['format'], $ep['content'], $pilot ? 'scripted' : 'idea', $dates[$i],
-                $pilot ? $data['pilotCaption'] : '', $pilot ? 'Commente DEVDHIA' : '');
+                $pilot ? $data['pilotCaption'] : '', $pilot ? 'Comment DEVDHIA' : '');
             if ($pilot) {
                 $e->replaceShots($data['pilotShots']);
             }

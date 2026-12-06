@@ -50,6 +50,28 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface, Equatab
     #[ORM\Column(type: Types::DATETIME_IMMUTABLE)]
     private \DateTimeImmutable $createdAt;
 
+    /** TOTP secret, encrypted at rest (Crypto). Null until two-factor authentication is enabled. */
+    #[ORM\Column(type: Types::TEXT, nullable: true)]
+    public ?string $totpSecret = null;
+
+    #[ORM\Column(options: ['default' => false])]
+    public bool $totpEnabled = false;
+
+    /** Last accepted TOTP time step: a code can never be replayed. */
+    #[ORM\Column(nullable: true)]
+    public ?int $totpLastStep = null;
+
+    /** @var string[]|null SHA-256 hashes of the single-use backup codes */
+    #[ORM\Column(type: Types::JSON, nullable: true)]
+    public ?array $backupCodes = null;
+
+    /** SHA-256 of the password-reset token (the token itself is only ever in the e-mail). */
+    #[ORM\Column(length: 64, nullable: true)]
+    public ?string $resetTokenHash = null;
+
+    #[ORM\Column(type: Types::DATETIME_IMMUTABLE, nullable: true)]
+    public ?\DateTimeImmutable $resetExpiresAt = null;
+
     public function __construct(string $email, string $name, string $role)
     {
         $this->email = mb_strtolower(trim($email));
@@ -133,7 +155,7 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface, Equatab
     {
         return [
             'id' => $this->id, 'email' => $this->email, 'name' => $this->name, 'role' => $this->role,
-            'disabled' => $this->disabled, 'locked' => $this->isLocked(),
+            'disabled' => $this->disabled, 'locked' => $this->isLocked(), 'twoFactor' => $this->totpEnabled,
             'lastLoginAt' => $this->lastLoginAt?->format(DATE_ATOM), 'createdAt' => $this->createdAt->format(DATE_ATOM),
         ];
     }

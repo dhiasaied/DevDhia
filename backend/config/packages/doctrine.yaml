@@ -9,7 +9,7 @@ doctrine:
         profiling_collect_backtrace: '%kernel.debug%'
         use_savepoints: true
         # the PdoSessionHandler table is not an ORM entity
-        schema_filter: '~^(?!sessions$)~'
+        schema_filter: '~^(?!(sessions|messenger_messages)$)~'
     orm:
         auto_generate_proxy_classes: true
         enable_lazy_ghost_objects: true

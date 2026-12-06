@@ -34,7 +34,7 @@ final class ExceptionSubscriber implements EventSubscriberInterface
             foreach ($validation->getViolations() as $v) {
                 $details[] = ['path' => self::path($v->getPropertyPath()), 'message' => (string) $v->getMessage()];
             }
-            $event->setResponse(JsonAuthHandler::error(400, 'validation_error', 'Données invalides', $details));
+            $event->setResponse(JsonAuthHandler::error(400, 'validation_error', 'Invalid data', $details));
             return;
         }
         if ($e instanceof AiException) {
@@ -44,18 +44,18 @@ final class ExceptionSubscriber implements EventSubscriberInterface
         if ($e instanceof HttpExceptionInterface) {
             $status = $e->getStatusCode();
             $message = match (true) {
-                $status === 404 => $e->getMessage() ?: 'Ressource introuvable',
-                $status === 400 && str_contains($e->getMessage(), 'JSON') => 'JSON invalide',
-                $status === 415 => 'Content-Type application/json attendu',
-                $status >= 500 => 'Erreur interne',
-                default => $e->getMessage() ?: 'Requête invalide',
+                $status === 404 => $e->getMessage() ?: 'Resource not found',
+                $status === 400 && str_contains($e->getMessage(), 'JSON') => 'Invalid JSON',
+                $status === 415 => 'Content-Type application/json expected',
+                $status >= 500 => 'Internal error',
+                default => $e->getMessage() ?: 'Invalid request',
             };
             $code = match ($status) { 404 => 'not_found', 403 => 'forbidden', 409 => 'conflict', 429 => 'rate_limited', 503 => 'unavailable', default => 'bad_request' };
             $event->setResponse(JsonAuthHandler::error($status, $code, $message));
             return;
         }
         $this->logger->error('Unhandled API error', ['exception' => $e]);
-        $event->setResponse(JsonAuthHandler::error(500, 'internal', 'Erreur interne'));
+        $event->setResponse(JsonAuthHandler::error(500, 'internal', 'Internal error'));
     }
 
     /** "shots[1].end" → "shots.1.end" */

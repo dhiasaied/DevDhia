@@ -36,16 +36,16 @@ final class ApiGuardSubscriber implements EventSubscriberInterface
             return;
         }
         if ($req->headers->get('X-DevDhia') !== '1') {
-            $event->setResponse(JsonAuthHandler::error(403, 'csrf', 'En-tête de sécurité manquant'));
+            $event->setResponse(JsonAuthHandler::error(403, 'csrf', 'Missing security header'));
             return;
         }
         $origin = $req->headers->get('Origin');
         if ($origin !== null && !in_array($origin, $this->origins, true) && parse_url($origin, PHP_URL_HOST) . (parse_url($origin, PHP_URL_PORT) ? ':' . parse_url($origin, PHP_URL_PORT) : '') !== $req->getHttpHost()) {
-            $event->setResponse(JsonAuthHandler::error(403, 'csrf', 'Origine non autorisée'));
+            $event->setResponse(JsonAuthHandler::error(403, 'csrf', 'Origin not allowed'));
             return;
         }
         if (!$this->apiWritesLimiter->create($req->getClientIp() ?? 'unknown')->consume()->isAccepted()) {
-            $event->setResponse(JsonAuthHandler::error(429, 'rate_limited', 'Trop de requêtes, réessayez dans un instant.'));
+            $event->setResponse(JsonAuthHandler::error(429, 'rate_limited', 'Too many requests, please try again shortly.'));
         }
     }
 }

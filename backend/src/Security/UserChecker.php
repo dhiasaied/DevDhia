@@ -19,7 +19,7 @@ final class UserChecker implements UserCheckerInterface
             return;
         }
         if ($user->isLocked()) {
-            throw new CustomUserMessageAccountStatusException(sprintf('Compte verrouillé après %d échecs. Réessayez dans %d minutes.', self::MAX_FAILS, self::LOCK_MINUTES), [], 423);
+            throw new CustomUserMessageAccountStatusException(sprintf('Account locked after %d failed attempts. Try again in %d minutes.', self::MAX_FAILS, self::LOCK_MINUTES), [], 423);
         }
     }
 
@@ -27,7 +27,7 @@ final class UserChecker implements UserCheckerInterface
     {
         if ($user instanceof User && $user->isDisabled()) {
             // same message as a wrong password: no account-state disclosure
-            throw new CustomUserMessageAccountStatusException('Email ou mot de passe incorrect', [], 401);
+            throw new CustomUserMessageAccountStatusException('Incorrect email or password', [], 401);
         }
     }
 }

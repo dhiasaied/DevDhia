@@ -11,15 +11,36 @@ framework:
         name: DEVDHIA_SID
         cookie_httponly: true
         cookie_samesite: strict
-        cookie_secure: auto
+        cookie_secure: auto      # HTTPS-only in production (see when@prod)
         cookie_lifetime: 0
-        gc_maxlifetime: 28800 # 8 h of inactivity
+        gc_maxlifetime: 28800    # 8 h of inactivity
 
     rate_limiter:
+        # every unauthenticated endpoint, per IP
+        public_api:
+            policy: sliding_window
+            limit: 120
+            interval: '1 minute'
         public_leads:
             policy: sliding_window
             limit: 5
             interval: '10 minutes'
+        assistant:
+            policy: token_bucket
+            limit: 20
+            rate: { interval: '1 hour', amount: 20 }
+        password_reset:
+            policy: sliding_window
+            limit: 5
+            interval: '1 hour'
+        analytics:
+            policy: sliding_window
+            limit: 60
+            interval: '1 minute'
+        client_errors:
+            policy: sliding_window
+            limit: 10
+            interval: '1 minute'
         ai_generation:
             policy: token_bucket
             limit: 12
@@ -29,14 +50,26 @@ framework:
             limit: 120
             interval: '1 minute'
 
+when@prod:
+    framework:
+        session:
+            cookie_secure: true
+
 when@test:
     framework:
         test: true
+        # limiter state in memory: every test starts with fresh counters
+        cache:
+            app: cache.adapter.array
+            pools:
+                cache.rate_limiter:
+                    adapter: cache.adapter.array
         session:
             handler_id: null
             storage_factory_id: session.storage.factory.mock_file
         rate_limiter:
-            public_leads:
-                policy: sliding_window
-                limit: 1000
-                interval: '1 minute'
+            public_api: { policy: sliding_window, limit: 10000, interval: '1 minute' }
+            public_leads: { policy: sliding_window, limit: 1000, interval: '1 minute' }
+            assistant: { policy: sliding_window, limit: 1000, interval: '1 minute' }
+            password_reset: { policy: sliding_window, limit: 1000, interval: '1 minute' }
+            analytics: { policy: sliding_window, limit: 1000, interval: '1 minute' }

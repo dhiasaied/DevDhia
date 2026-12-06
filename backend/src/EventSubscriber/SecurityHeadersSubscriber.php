@@ -19,11 +19,14 @@ final class SecurityHeadersSubscriber implements EventSubscriberInterface
         $h = $event->getResponse()->headers;
         $h->set('Content-Security-Policy', implode('; ', [
             "default-src 'self'",
-            "script-src 'self'",
+            "script-src 'self' https://challenges.cloudflare.com",   // Turnstile CAPTCHA only
             "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
             "font-src 'self' https://fonts.gstatic.com",
             "img-src 'self' data: blob:",
-            "connect-src 'self'",
+            "connect-src 'self' https://challenges.cloudflare.com",
+            "frame-src https://challenges.cloudflare.com",
+            "manifest-src 'self'",
+            "upgrade-insecure-requests",
             "worker-src 'self' blob:",
             "object-src 'none'",
             "base-uri 'self'",
@@ -36,7 +39,7 @@ final class SecurityHeadersSubscriber implements EventSubscriberInterface
         $h->set('Permissions-Policy', 'camera=(), microphone=(), geolocation=(), payment=()');
         $h->set('Cross-Origin-Opener-Policy', 'same-origin');
         if ($event->getRequest()->isSecure()) {
-            $h->set('Strict-Transport-Security', 'max-age=31536000; includeSubDomains');
+            $h->set('Strict-Transport-Security', 'max-age=63072000; includeSubDomains; preload');
         }
         if (str_starts_with($event->getRequest()->getPathInfo(), '/api/') && !$h->has('Cache-Control')) {
             $h->set('Cache-Control', 'no-store');

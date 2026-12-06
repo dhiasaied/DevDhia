@@ -18,9 +18,11 @@ final class LeadInput
         #[Assert\Choice(choices: Lead::PROJECT_TYPES)] public string $projectType = 'web',
         #[Assert\Choice(choices: Lead::BUDGETS)] public string $budget = 'unknown',
         #[Assert\Length(max: 40)] public string $deadline = '',
-        #[Assert\NotBlank, Assert\Length(min: 30, max: 4000, minMessage: 'décrivez le projet en au moins 30 caractères')] public string $description = '',
-        #[Assert\IsTrue(message: 'le consentement est requis')] public bool $consent = false,
+        #[Assert\NotBlank, Assert\Length(min: 30, max: 4000, minMessage: 'Please describe your project in at least 30 characters.')] public string $description = '',
+        #[Assert\IsTrue(message: 'Please accept the privacy policy to continue.')] public bool $consent = false,
         /** honeypot: humans never fill it */
-        #[Assert\Blank] public string $website = '',
+        #[Assert\Blank(message: 'This field must stay empty.')] public string $website = '',
+        /** Cloudflare Turnstile token (checked by the controller) */
+        #[Assert\Length(max: 2048)] public string $captcha = '',
     ) {}
 }

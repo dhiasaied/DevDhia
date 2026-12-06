@@ -39,9 +39,9 @@ final class AiController extends AbstractController
         /** @var User $user */
         $user = $this->getUser();
         if (!$aiGenerationLimiter->create('u' . $user->getId())->consume()->isAccepted()) {
-            return JsonAuthHandler::error(429, 'rate_limited', 'Trop de générations IA, réessayez dans une minute.');
+            return JsonAuthHandler::error(429, 'rate_limited', 'Too many AI generations, please try again in a minute.');
         }
-        $episode = $this->em->find(Episode::class, $in->episodeId) ?? throw $this->createNotFoundException('Épisode introuvable');
+        $episode = $this->em->find(Episode::class, $in->episodeId) ?? throw $this->createNotFoundException('Episode not found');
         $res = $ai->forEpisode($in->task, $episode, $in->variant, trim($in->instructions));
         $gen = new AiGeneration($this->em->getReference(User::class, $user->getId()), $episode, $in->task, $res['model'], $res['data'], $res['input'], $res['output']);
         $this->em->persist($gen);

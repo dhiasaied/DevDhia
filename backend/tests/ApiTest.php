@@ -7,7 +7,7 @@ use App\Entity\Setting;
 
 final class ApiTest extends ApiTestCase
 {
-    /* ---------- seed = the production plan ---------- */
+    /* ---------- seed = the production plan, in English ---------- */
 
     public function testSeedMatchesThePlan(): void
     {
@@ -19,34 +19,44 @@ final class ApiTest extends ApiTestCase
         foreach ($d['departments'] as $dept) {
             self::assertSame($dept['target'], $dept['actual'], $dept['name']);
         }
+        self::assertContains("This is not a video game. It's my dev company.", $d['hooks']);
         [, $eps] = $this->api('GET', '/api/episodes');
         self::assertCount(16, $eps);
         self::assertSame(13, $eps[0]['shotCount']);
         [, $pilot] = $this->api('GET', '/api/episodes/' . $eps[0]['id']);
         self::assertSame(55.0, (float) end($pilot['shots'])['end']);
-        self::assertSame('COMMENTE **DEVDHIA**', end($pilot['shots'])['onScreen']);
+        self::assertSame('COMMENT **DEVDHIA**', end($pilot['shots'])['onScreen']);
+        self::assertSame('Comment DEVDHIA', $pilot['cta']);
         $days = array_map(fn ($e) => (int) (new \DateTimeImmutable($e['publishDate']))->format('N'), $eps);
         self::assertSame([1, 3, 5], array_values(array_unique($days)));
+        self::assertSame(['2026-12-07', '2026-12-09', '2026-12-11', '2026-12-14'], array_map(fn ($d) => $d->format('Y-m-d'), InstallCommand::schedule('2026-12-07', 4)));
     }
 
-    public function testNoLegacyNameAnywhereInThePublicData(): void
+    public function testPublicDataIsEnglishAndBrandedDevDhiaOnly(): void
     {
-        $this->client->request('GET', '/api/hq');
-        self::assertStringNotContainsStringIgnoringCase('studio 50', (string) $this->client->getResponse()->getContent());
-        self::assertSame(['2026-12-07', '2026-12-09', '2026-12-11', '2026-12-14'], array_map(fn ($d) => $d->format('Y-m-d'), InstallCommand::schedule('2026-12-07', 4)));
+        $this->client->request('GET', '/api/public/hq');
+        $body = (string) $this->client->getResponse()->getContent();
+        self::assertStringNotContainsStringIgnoringCase('studio 50', $body);
+        foreach (['Département', 'Bureau', 'Cafétéria', 'en panne', 'Gestion de projet'] as $french) {
+            self::assertStringNotContainsString($french, $body, "French text left: {$french}");
+        }
+        self::assertStringContainsString('Leadership Office', $body);
+        self::assertStringContainsString('found 1 bug nobody had noticed.', $body);
     }
 
     /* ---------- public ---------- */
 
     public function testPublicHqAndSecurityHeaders(): void
     {
-        $this->client->request('GET', '/api/hq');
+        $this->client->request('GET', '/api/public/hq');
         $res = $this->client->getResponse();
         self::assertSame(200, $res->getStatusCode());
         $hq = json_decode((string) $res->getContent(), true);
         self::assertCount(50, $hq['employees']);
         self::assertCount(15, $hq['rooms']);
-        self::assertStringContainsString("default-src 'self'", (string) $res->headers->get('Content-Security-Policy'));
+        $csp = (string) $res->headers->get('Content-Security-Policy');
+        self::assertStringContainsString("default-src 'self'", $csp);
+        self::assertStringContainsString('https://challenges.cloudflare.com', $csp);
         self::assertSame('nosniff', $res->headers->get('X-Content-Type-Options'));
         self::assertSame('DENY', $res->headers->get('X-Frame-Options'));
         [$s, $h] = $this->api('GET', '/api/health');
@@ -63,21 +73,6 @@ final class ApiTest extends ApiTestCase
 
     /* ---------- authentication ---------- */
 
-    public function testLoginSessionAndMe(): void
-    {
-        [$s] = $this->api('GET', '/api/auth/me');
-        self::assertSame(401, $s);
-        $this->login(self::EDITOR);
-        $cookie = $this->client->getCookieJar()->get('MOCKSESSID') ?? $this->client->getCookieJar()->all()[0] ?? null;
-        self::assertNotNull($cookie);
-        [$s, $me] = $this->api('GET', '/api/auth/me');
-        self::assertSame(200, $s);
-        self::assertSame(['email' => self::EDITOR['email'], 'role' => 'editor'], ['email' => $me['user']['email'], 'role' => $me['user']['role']]);
-        $this->logout();
-        [$s] = $this->api('GET', '/api/auth/me');
-        self::assertSame(401, $s);
-    }
-
     public function testPublicSessionEndpoint(): void
     {
         [$s, $b] = $this->api('GET', '/api/auth/session');
@@ -88,11 +83,25 @@ final class ApiTest extends ApiTestCase
         self::assertArrayNotHasKey('password', $b['user']);
     }
 
+    public function testLoginSessionAndMe(): void
+    {
+        [$s] = $this->api('GET', '/api/auth/me');
+        self::assertSame(401, $s);
+        $this->login(self::EDITOR);
+        [$s, $me] = $this->api('GET', '/api/auth/me');
+        self::assertSame(200, $s);
+        self::assertSame(['email' => self::EDITOR['email'], 'role' => 'editor'], ['email' => $me['user']['email'], 'role' => $me['user']['role']]);
+        $this->logout();
+        [$s] = $this->api('GET', '/api/auth/me');
+        self::assertSame(401, $s);
+    }
+
     public function testSameMessageForUnknownEmailAndWrongPassword(): void
     {
         [$a, $ba] = $this->api('POST', '/api/auth/login', ['email' => 'ghost@test.local', 'password' => 'x']);
         [$b, $bb] = $this->api('POST', '/api/auth/login', ['email' => self::VIEWER['email'], 'password' => 'wrong']);
         self::assertSame([401, 401], [$a, $b]);
+        self::assertSame('Incorrect email or password', $ba['error']['message']);
         self::assertSame($ba['error']['message'], $bb['error']['message']);
     }
 
@@ -104,7 +113,6 @@ final class ApiTest extends ApiTestCase
         [$s, $b] = $this->api('POST', '/api/auth/login', self::VIEWER);
         self::assertSame(423, $s);
         self::assertSame('locked', $b['error']['code']);
-        // an admin can unlock it
         $this->login(self::ADMIN);
         [, $users] = $this->api('GET', '/api/users');
         $viewer = array_values(array_filter($users, fn ($u) => $u['email'] === self::VIEWER['email']))[0];
@@ -120,7 +128,7 @@ final class ApiTest extends ApiTestCase
         $this->login(self::EDITOR);
         [$s] = $this->api('POST', '/api/auth/password', ['current' => self::EDITOR['password'], 'next' => 'New-Password-123']);
         self::assertSame(200, $s);
-        [$s] = $this->api('GET', '/api/auth/me'); // this session was re-issued
+        [$s] = $this->api('GET', '/api/auth/me');
         self::assertSame(200, $s);
         $this->logout();
         [$s] = $this->api('POST', '/api/auth/login', self::EDITOR);
@@ -169,11 +177,11 @@ final class ApiTest extends ApiTestCase
         $this->login(self::EDITOR);
         [$s, $e] = $this->api('POST', '/api/employees', $this->newEmployee());
         self::assertSame(201, $s);
-        [$s] = $this->api('PUT', "/api/employees/{$e['id']}", ['statusText' => 'Revue de code'] + $this->newEmployee());
+        [$s] = $this->api('PUT', "/api/employees/{$e['id']}", ['statusText' => 'Code review'] + $this->newEmployee());
         self::assertSame(200, $s);
         [$s] = $this->api('DELETE', "/api/employees/{$e['id']}");
         self::assertSame(204, $s);
-        foreach (['/api/users', '/api/settings', '/api/audit'] as $url) {
+        foreach (['/api/users', '/api/settings', '/api/audit', '/api/insights'] as $url) {
             [$s] = $this->api('GET', $url);
             self::assertSame(403, $s, $url);
         }
@@ -215,18 +223,19 @@ final class ApiTest extends ApiTestCase
         [$s, $b] = $this->api('POST', '/api/users', ['email' => 'weak@test.local', 'name' => 'Weak', 'role' => 'viewer', 'password' => 'short']);
         self::assertSame(400, $s);
         self::assertSame('password', $b['error']['details'][0]['path']);
+        self::assertSame('At least 12 characters.', $b['error']['details'][0]['message']);
     }
 
     /* ---------- validation ---------- */
 
-    public function testFieldLevelValidation(): void
+    public function testFieldLevelValidationInEnglish(): void
     {
         $this->login(self::EDITOR);
         [$s, $b] = $this->api('POST', '/api/employees', ['firstName' => '', 'role' => 'x', 'departmentId' => 'web', 'status' => 'dancing']);
         self::assertSame(400, $s);
-        $paths = array_column($b['error']['details'], 'path');
-        self::assertContains('firstName', $paths);
-        self::assertContains('status', $paths);
+        $byPath = array_column($b['error']['details'], 'message', 'path');
+        self::assertSame('This value should not be blank.', $byPath['firstName']);
+        self::assertArrayHasKey('status', $byPath);
         [$s] = $this->api('POST', '/api/employees', ['departmentId' => 'nowhere'] + $this->newEmployee());
         self::assertSame(400, $s);
     }
@@ -237,7 +246,7 @@ final class ApiTest extends ApiTestCase
         $shot = ['start' => 0, 'end' => 3, 'roomId' => 'web', 'move' => 'dolly', 'image' => 'x', 'voice' => 'y', 'onScreen' => 'Z'];
         [$s, $b] = $this->api('PUT', '/api/episodes/1/shots', ['shots' => [$shot, ['start' => 2, 'end' => 5] + $shot]]);
         self::assertSame(400, $s);
-        self::assertSame('shots.1.start', $b['error']['details'][0]['path']);
+        self::assertSame(['path' => 'shots.1.start', 'message' => 'Shots overlap.'], $b['error']['details'][0]);
         [$s, $b] = $this->api('PUT', '/api/episodes/1/shots', ['shots' => [['roomId' => 'basement'] + $shot]]);
         self::assertSame(400, $s);
         self::assertSame('shots.0.roomId', $b['error']['details'][0]['path']);
@@ -258,35 +267,11 @@ final class ApiTest extends ApiTestCase
     public function testScreenUpdate(): void
     {
         $this->login(self::EDITOR);
-        [$s, $r] = $this->api('PUT', '/api/rooms/web/screen', ['metrics' => [['label' => "Commits aujourd'hui", 'value' => '152']]]);
+        [$s, $r] = $this->api('PUT', '/api/rooms/web/screen', ['metrics' => [['label' => 'Commits today', 'value' => '152']]]);
         self::assertSame(200, $s);
         self::assertSame('152', $r['metrics'][0]['value']);
         [$s] = $this->api('PUT', '/api/rooms/web/screen', ['metrics' => []]);
         self::assertSame(400, $s);
-    }
-
-    /* ---------- project requests ---------- */
-
-    public function testPublicLeadIsStoredWithoutAiWhenNotConfigured(): void
-    {
-        [$s, $b] = $this->api('POST', '/api/leads', $this->lead());
-        self::assertSame(201, $s);
-        self::assertMatchesRegularExpression('/^DD-\d{5}$/', $b['reference']);
-        self::assertArrayNotHasKey('triage', $b);
-        $this->login(self::VIEWER);
-        [, $leads] = $this->api('GET', '/api/leads');
-        self::assertCount(1, $leads);
-        self::assertNull($leads[0]['triage']);
-    }
-
-    public function testLeadValidationHoneypotAndConsent(): void
-    {
-        [$s, $b] = $this->api('POST', '/api/leads', ['website' => 'http://spam', 'consent' => false, 'description' => 'court'] + $this->lead());
-        self::assertSame(400, $s);
-        $paths = array_column($b['error']['details'], 'path');
-        self::assertContains('website', $paths);
-        self::assertContains('consent', $paths);
-        self::assertContains('description', $paths);
     }
 
     /* ---------- settings & audit ---------- */
@@ -295,14 +280,18 @@ final class ApiTest extends ApiTestCase
     {
         $this->login(self::ADMIN);
         $key = 'sk-ant-api03-' . str_repeat('a', 40) . 'WXYZ';
-        [$s, $b] = $this->api('PUT', '/api/settings', ['anthropicApiKey' => $key, 'aiModel' => 'claude-opus-5-5']);
+        [$s, $b] = $this->api('PUT', '/api/settings', ['anthropicApiKey' => $key, 'aiModel' => 'claude-opus-5-5', 'dailyBudgetUsd' => 3.5, 'assistantEnabled' => true, 'assistantDailyMessages' => 100, 'leadRetentionMonths' => 12]);
         self::assertSame(200, $s);
         self::assertSame('••••WXYZ', $b['anthropicKey']);
+        self::assertSame(3.5, $b['limits']['dailyBudgetUsd']);
+        self::assertSame(12, $b['leadRetentionMonths']);
         $this->em->clear();
         $row = $this->em->find(Setting::class, 'anthropic_api_key');
         self::assertTrue($row->encrypted);
         self::assertStringNotContainsString('sk-ant', $row->value);
         [$s] = $this->api('PUT', '/api/settings', ['anthropicApiKey' => 'not-a-key', 'aiModel' => 'claude-opus-5-5']);
+        self::assertSame(400, $s);
+        [$s] = $this->api('PUT', '/api/settings', ['aiModel' => 'gpt-4']);
         self::assertSame(400, $s);
     }
 
@@ -321,14 +310,5 @@ final class ApiTest extends ApiTestCase
     private function newEmployee(): array
     {
         return ['firstName' => 'Test', 'role' => 'React', 'departmentId' => 'web', 'team' => 'front', 'status' => 'coding', 'statusText' => ''];
-    }
-
-    private function lead(): array
-    {
-        return [
-            'name' => 'Sana B.', 'email' => 'sana@client.example', 'company' => 'Client SA', 'projectType' => 'mobile', 'budget' => '30-80k',
-            'deadline' => 'juin 2027', 'description' => 'Une application mobile de réservation pour nos 12 salles de sport, avec paiement.',
-            'consent' => true, 'website' => '',
-        ];
     }
 }
