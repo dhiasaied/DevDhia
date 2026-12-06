@@ -21,12 +21,12 @@ declare global {
   host: { "(window:resize)": "fit()" },
   template: `
     @if (error()) {
-      <div class="center-page"><p class="err">{{ error() }}</p><a routerLink="/admin/episodes">Retour</a></div>
+      <div class="center-page"><p class="err">{{ error() }}</p><a routerLink="/admin/episodes">Back to episodes</a></div>
     } @else if (episode(); as ep) {
       @if (!ep.shots?.length) {
         <div class="center-page">
-          <p>L'épisode {{ ep.number }} n'a pas encore de script plan par plan.</p>
-          <a class="btn" [routerLink]="['/admin/episodes', ep.id]">Écrire ou générer le script</a>
+          <p>Episode {{ ep.number }} doesn't have a shot-by-shot script yet.</p>
+          <a class="btn" [routerLink]="['/admin/episodes', ep.id]">Write or generate the script</a>
         </div>
       } @else {
         <div [class]="capture ? 'reel-capture' : 'reel-page'">
@@ -46,16 +46,16 @@ declare global {
           </div>
           @if (!capture) {
             <div class="reel-controls">
-              <a [routerLink]="['/admin/episodes', ep.id]" class="btn ghost sm">← Épisode {{ ep.number }}</a>
-              <button class="btn sm" (click)="playing.set(!playing())">{{ playing() ? 'Pause' : 'Lecture' }}</button>
+              <a [routerLink]="['/admin/episodes', ep.id]" class="btn ghost sm">← Episode {{ ep.number }}</a>
+              <button class="btn sm" (click)="playing.set(!playing())">{{ playing() ? 'Pause' : 'Play' }}</button>
               <input type="range" min="0" [max]="total()" step="0.01" [value]="t()" aria-label="Position" (input)="scrub($any($event.target).valueAsNumber)" />
-              <span class="mono">{{ t().toFixed(1) }} / {{ total().toFixed(0) }} s · plan {{ shotIndex() + 1 }}/{{ ep.shots!.length }}</span>
+              <span class="mono">{{ t().toFixed(1) }} / {{ total().toFixed(0) }} s · shot {{ shotIndex() + 1 }}/{{ ep.shots!.length }}</span>
             </div>
           }
         </div>
       }
     } @else {
-      <div class="center-page"><div class="spinner"><span></span>Chargement du reel…</div></div>
+      <div class="center-page"><div class="spinner"><span></span>Loading the reel…</div></div>
     }`,
 })
 export default class ReelComponent implements OnDestroy {
@@ -84,7 +84,7 @@ export default class ReelComponent implements OnDestroy {
 
   constructor() {
     const id = Number(this.route.snapshot.paramMap.get("id"));
-    Promise.all([this.api.get<HqData>("/api/hq"), this.api.get<Episode>(`/api/episodes/${id}`)])
+    Promise.all([this.api.get<HqData>("/api/public/hq"), this.api.get<Episode>(`/api/episodes/${id}`)])
       .then(([h, e]) => { this.hq.set(h); this.episode.set(e); })
       .catch((e) => this.error.set(e.message));
     this.fit();

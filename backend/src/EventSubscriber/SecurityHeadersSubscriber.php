@@ -20,13 +20,12 @@ final class SecurityHeadersSubscriber implements EventSubscriberInterface
         $h->set('Content-Security-Policy', implode('; ', [
             "default-src 'self'",
             "script-src 'self' https://challenges.cloudflare.com",   // Turnstile CAPTCHA only
-            "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
-            "font-src 'self' https://fonts.gstatic.com",
+            "style-src 'self' 'unsafe-inline'",
+            "font-src 'self'",
             "img-src 'self' data: blob:",
             "connect-src 'self' https://challenges.cloudflare.com",
             "frame-src https://challenges.cloudflare.com",
             "manifest-src 'self'",
-            "upgrade-insecure-requests",
             "worker-src 'self' blob:",
             "object-src 'none'",
             "base-uri 'self'",

@@ -263,10 +263,31 @@ final class FeatureTest extends ApiTestCase
         $old = $this->em->getRepository(Lead::class)->findOneBy(['email' => 'old@client.example']);
         $old->createdAt = new \DateTimeImmutable('-25 months');
         $this->em->flush();
+        $this->api('POST', '/api/public/leads', $this->lead(['email' => 'won@client.example']));
+        $this->em->clear();
+        $won = $this->em->getRepository(Lead::class)->findOneBy(['email' => 'won@client.example']);
+        $won->createdAt = new \DateTimeImmutable('-30 months');
+        $won->status = 'won'; // became a client: kept under the contract, not the lead schedule
+        $this->em->flush();
         $out = $this->console('app:leads:purge');
         self::assertStringContainsString('Deleted 1 project request(s) older than 24 months', $out);
         $this->em->clear();
-        self::assertSame(1, $this->em->getRepository(Lead::class)->count([]));
+        self::assertSame(2, $this->em->getRepository(Lead::class)->count([]));
+        self::assertNotNull($this->em->getRepository(Lead::class)->findOneBy(['email' => 'won@client.example']));
+    }
+
+    public function testCreateUserWithTwoFactorWritesTheSecret(): void
+    {
+        $file = static::getContainer()->getParameter('kernel.project_dir') . '/var/e2e-test.env';
+        @unlink($file);
+        $out = $this->console('app:user:create', ['email' => 'tfa@devdhia.local', '--role' => 'admin', '--with-2fa' => true, '--write-env' => $file]);
+        self::assertStringContainsString('Created admin tfa@devdhia.local', $out);
+        $env = (string) file_get_contents($file);
+        self::assertMatchesRegularExpression('/^DEVDHIA_TOTP_SECRET=[A-Z2-7]{16,}$/m', $env);
+        $this->em->clear();
+        $u = $this->em->getRepository(\App\Entity\User::class)->findOneBy(['email' => 'tfa@devdhia.local']);
+        self::assertTrue($u->totpEnabled);
+        @unlink($file);
     }
 
     public function testBackupCommandWritesAFile(): void

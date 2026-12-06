@@ -7,10 +7,10 @@ import { EPISODE_STATUS_LABELS, FORMAT_LABELS, type Episode } from "../../core/d
   selector: "dd-episodes",
   imports: [RouterLink],
   template: `
-    <h1>La série : {{ list().length }} épisodes</h1>
-    <p class="mut">Rythme du plan : 3 reels par semaine (lundi, mercredi, vendredi, entre 18 h et 20 h).</p>
+    <h1>The series: {{ list().length }} episodes</h1>
+    <p class="mut">Plan cadence: 3 reels a week (Monday, Wednesday, Friday, between 6 and 8 pm).</p>
     <table class="table">
-      <thead><tr><th>#</th><th>Titre / contenu</th><th>Format</th><th>Statut</th><th>Publication</th><th>Plans</th><th><span class="sr-only">Actions</span></th></tr></thead>
+      <thead><tr><th scope="col">#</th><th scope="col">Title / content</th><th scope="col">Format</th><th scope="col">Status</th><th scope="col">Publish date</th><th scope="col">Shots</th><th><span class="sr-only">Actions</span></th></tr></thead>
       <tbody>
         @for (e of list(); track e.id) {
           <tr>
@@ -21,7 +21,7 @@ import { EPISODE_STATUS_LABELS, FORMAT_LABELS, type Episode } from "../../core/d
             <td class="mono">{{ e.publishDate ?? '—' }}</td>
             <td class="mono">{{ e.shotCount }}</td>
             <td class="actions">
-              <a class="btn ghost sm" [routerLink]="['/admin/episodes', e.id]">Ouvrir</a>
+              <a class="btn ghost sm" [routerLink]="['/admin/episodes', e.id]">Open</a>
               @if (e.shotCount) { <a class="btn ghost sm" [routerLink]="['/reel', e.id]">▶ Reel</a> }
             </td>
           </tr>

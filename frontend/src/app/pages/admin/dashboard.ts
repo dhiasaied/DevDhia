@@ -17,18 +17,18 @@ interface Dash {
   selector: "dd-dashboard",
   imports: [RouterLink],
   template: `
-    <h1>Tableau de bord</h1>
+    <h1>Dashboard</h1>
     @if (error()) { <p class="err">{{ error() }}</p> }
     @if (d(); as d) {
       <div class="kpis">
-        <div class="kpi"><span>Effectif</span><b>{{ d.headcount.total }}<small>/{{ d.headcount.target }}</small></b></div>
-        <div class="kpi accent"><span>Demandes nouvelles</span><b>{{ d.leads['new'] ?? 0 }}</b><a routerLink="/admin/projets">Voir →</a></div>
-        @for (s of epStatuses; track s[0]) { <div class="kpi"><span>Épisodes · {{ s[1] }}</span><b>{{ d.episodes[s[0]] ?? 0 }}</b></div> }
+        <div class="kpi"><span>Headcount</span><b>{{ d.headcount.total }}<small>/{{ d.headcount.target }}</small></b></div>
+        <div class="kpi accent"><span>New requests</span><b>{{ d.leads['new'] ?? 0 }}</b><a routerLink="/admin/requests">View →</a></div>
+        @for (s of epStatuses; track s[0]) { <div class="kpi"><span>Episodes · {{ s[1] }}</span><b>{{ d.episodes[s[0]] ?? 0 }}</b></div> }
       </div>
       <div class="grid2">
         <section class="card">
-          <h2>Effectif par département</h2>
-          <p class="mut small">Barre = effectif actuel · trait = objectif du plan</p>
+          <h2>Headcount by department</h2>
+          <p class="mut small">Bar = current headcount · line = plan target</p>
           <ul class="bars">
             @for (dept of d.departments; track dept.id) {
               <li>
@@ -40,25 +40,25 @@ interface Dash {
           </ul>
         </section>
         <section class="card">
-          <h2>En ce moment</h2>
+          <h2>Right now</h2>
           <ul class="status-list">
             @for (s of statuses; track s) { <li><span class="dot" [style.background]="colors[s]"></span>{{ labels[s] }}<b>{{ d.statuses[s] ?? 0 }}</b></li> }
           </ul>
-          <h2 class="mt">Demandes de projet</h2>
+          <h2 class="mt">Project requests</h2>
           <ul class="status-list">
             @for (s of leadStatuses; track s[0]) { <li>{{ s[1] }}<b>{{ d.leads[s[0]] ?? 0 }}</b></li> }
           </ul>
-          <h2 class="mt">Prochaines publications</h2>
+          <h2 class="mt">Upcoming posts</h2>
           <ul class="upcoming">
             @for (e of d.upcoming; track e.id) { <li><span class="mono">{{ e.publishDate }}</span><a [routerLink]="['/admin/episodes', e.id]">#{{ e.number }} {{ e.title }}</a></li> }
           </ul>
         </section>
       </div>
       <section class="card">
-        <h2>Banque de hooks</h2>
-        <ul class="hooks">@for (h of d.hooks; track h) { <li>« {{ h }} »</li> }</ul>
+        <h2>Hook bank</h2>
+        <ul class="hooks">@for (h of d.hooks; track h) { <li>“{{ h }}”</li> }</ul>
       </section>
-    } @else if (!error()) { <div class="spinner"><span></span>Chargement…</div> }`,
+    } @else if (!error()) { <div class="spinner"><span></span>Loading…</div> }`,
 })
 export default class DashboardComponent {
   private api = inject(Api);

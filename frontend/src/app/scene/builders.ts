@@ -126,7 +126,7 @@ export function buildBuilding(rooms: Room[], departments: Department[]): BuiltBu
     }
 
     // lit panel « DÉPARTEMENT … »
-    const label = room.departmentId ? `Département ${deptName.get(room.departmentId) ?? room.name}` : room.name;
+    const label = room.departmentId ? `${deptName.get(room.departmentId) ?? room.name} Department` : room.name;
     const ptex = panelTexture(label, room.color);
     disposables.push(ptex);
     const pw = Math.min(b.w - 0.5, 4.6);
@@ -225,7 +225,7 @@ function buildProp(kind: PropKind, b: RoomBox, accent: string): { object: THREE.
       const x = x1 - 0.12, zA = z0 + 0.6, zB = z1 - 0.6;
       g.add(box(0.05, 1.6, zB - zA + 0.2, std("#1a1d26"), x, y + 1.35, (zA + zB) / 2, false));
       const mat = basic("#7fd8ff");
-      for (let i = 0; i < 23; i++) { // « 23 appareils de test »
+      for (let i = 0; i < 23; i++) { // "23 test devices"
         const p = plane(0.18, 0.34, mat);
         p.rotation.y = -Math.PI / 2;
         p.position.set(x - 0.04, y + 0.9 + Math.floor(i / 8) * 0.45, zA + ((i % 8) + 0.5) * ((zB - zA) / 8));
@@ -240,7 +240,7 @@ function buildProp(kind: PropKind, b: RoomBox, accent: string): { object: THREE.
       return { object: g };
     }
     case "levelBoard": {
-      const tex = signTexture("NIVEAU 3 · SPAWN → BOSS · HEATMAP", "#f5f0e6", "#1c1f2a");
+      const tex = signTexture("LEVEL 3 · SPAWN → BOSS · HEATMAP", "#f5f0e6", "#1c1f2a");
       const p = texPlane(2.4, 0.9, tex);
       p.position.set(x0 + 0.9 + 1.2, y + 1.5, z0 + 0.12);
       return { object: p };
@@ -291,7 +291,7 @@ function buildProp(kind: PropKind, b: RoomBox, accent: string): { object: THREE.
       const earth = new THREE.Mesh(geo.sphere, std("#1d4ed8", { roughness: 0.5 }));
       earth.scale.setScalar(0.5);
       spin.add(earth);
-      for (let i = 0; i < 9; i++) { // « 9 pays clients »
+      for (let i = 0; i < 9; i++) { // "9 client countries"
         const lat = (((i * 37) % 120) - 60) * (Math.PI / 180), lon = (i * 71 * Math.PI) / 180;
         const d = new THREE.Mesh(geo.sphere, basic("#ff7a1a"));
         d.scale.setScalar(0.045);
@@ -344,7 +344,7 @@ function buildProp(kind: PropKind, b: RoomBox, accent: string): { object: THREE.
     }
     case "coffee": {
       g.position.set(x0 + 0.9, y, z0 + 0.7);
-      const sign = texPlane(0.9, 0.34, signTexture("EN PANNE", "#ff3b30"));
+      const sign = texPlane(0.9, 0.34, signTexture("OUT OF ORDER", "#ff3b30"));
       sign.position.set(0, 1.95, 0.05);
       g.add(box(1.4, 0.9, 0.6, std("#8a6a4f"), 0, 0.45, 0), box(0.7, 0.8, 0.5, std("#2b2b2b", { metalness: 0.6, roughness: 0.3 }), 0, 1.3, 0), sign);
       return { object: g, update: (t) => { sign.visible = Math.sin(t * 4) > -0.6; } };

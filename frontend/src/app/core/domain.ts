@@ -26,14 +26,23 @@ export interface Episode {
   publishDate: string | null; caption: string; cta: string; updatedAt: string; shotCount: number; shots?: Shot[];
 }
 export interface HqData { departments: Department[]; rooms: Room[]; employees: Employee[]; alerts: { title: string; body: string }[] }
-export interface SessionUser { id: number; email: string; name: string; role: Role }
+export interface SessionUser { id: number; email: string; name: string; role: Role; twoFactor: boolean }
 export interface LeadTriage {
   summary: string; departments: string[]; team: { departmentId: string; people: number }[];
-  durationWeeks: number; complexity: "faible" | "moyenne" | "élevée"; risks: string[]; questions: string[]; priority: "basse" | "normale" | "haute";
+  durationWeeks: number; complexity: "low" | "medium" | "high"; risks: string[]; questions: string[]; priority: "low" | "normal" | "high";
 }
 export interface Lead {
-  id: number; name: string; email: string; company: string; projectType: string; budget: string; deadline: string;
-  description: string; status: LeadStatus; triage: LeadTriage | null; notes: string; createdAt: string;
+  id: number; reference: string; name: string; email: string; company: string; projectType: string; budget: string; deadline: string;
+  description: string; status: LeadStatus; triage: LeadTriage | null; triageStatus: "pending" | "done" | "failed" | "skipped";
+  notes: string; createdAt: string; consentAt: string | null; privacyVersion: string;
+}
+export interface CaseStudy {
+  id: number; slug: string; title: string; client: string; industry: string; services: string[]; summary: string;
+  challenge: string; solution: string; results: string[]; year: number | null; url: string; published: boolean; sort: number; updatedAt: string;
+}
+export interface Testimonial {
+  id: number; author: string; role: string; company: string; quote: string; rating: number | null;
+  consent?: boolean; published?: boolean; sort?: number;
 }
 export interface AuditEntry { id: number; at: string; userEmail: string | null; action: string; target: string; ip: string; details: unknown }
 
@@ -49,11 +58,12 @@ export const PALETTE = { night: "#0e1118", accent: "#ff7a1a", lamp: "#ffd9a8", s
 
 /** PDF §06: green = coding, violet = meeting, yellow = review. */
 export const STATUS_COLORS: Record<Status, string> = { coding: "#22c55e", meeting: "#8b5cf6", review: "#eab308", break: "#38bdf8", off: "#6b7280" };
-export const STATUS_LABELS: Record<Status, string> = { coding: "en train de coder", meeting: "en réunion", review: "en revue", break: "en pause", off: "absent" };
-export const MOVE_LABELS: Record<CameraMove, string> = { orbit: "Orbite", dolly: "Plongée", track: "Travelling", screen: "Zoom écran", fpv: "1re personne", pullback: "Dézoom final" };
-export const FORMAT_LABELS: Record<EpisodeFormat, string> = { screen: "Écran pur", facecam: "Face-cam + écran", staged: "Mise en scène", quiz: "Quiz" };
-export const EPISODE_STATUS_LABELS: Record<EpisodeStatus, string> = { idea: "Idée", scripted: "Scripté", produced: "Produit", published: "Publié" };
-export const LEAD_STATUS_LABELS: Record<LeadStatus, string> = { new: "Nouveau", qualified: "Qualifié", contacted: "Contacté", won: "Gagné", lost: "Perdu" };
-export const ROLE_LABELS: Record<Role, string> = { admin: "Administrateur", editor: "Éditeur", viewer: "Lecteur" };
-export const PROJECT_TYPES: Record<string, string> = { web: "Site / app web", mobile: "Application mobile", desktop: "Logiciel desktop", game: "Jeu vidéo", design: "Design / UI-UX", other: "Autre" };
-export const BUDGETS: Record<string, string> = { "<10k": "< 10 k€", "10-30k": "10–30 k€", "30-80k": "30–80 k€", "80k+": "80 k€ et plus", unknown: "Je ne sais pas encore" };
+export const STATUS_LABELS: Record<Status, string> = { coding: "coding", meeting: "in a meeting", review: "reviewing", break: "on a break", off: "away" };
+export const MOVE_LABELS: Record<CameraMove, string> = { orbit: "Orbit", dolly: "Dolly in", track: "Tracking shot", screen: "Screen zoom", fpv: "First person", pullback: "Pull back" };
+export const FORMAT_LABELS: Record<EpisodeFormat, string> = { screen: "Screen only", facecam: "Face cam + screen", staged: "Staged scene", quiz: "Quiz" };
+export const EPISODE_STATUS_LABELS: Record<EpisodeStatus, string> = { idea: "Idea", scripted: "Scripted", produced: "Produced", published: "Published" };
+export const LEAD_STATUS_LABELS: Record<LeadStatus, string> = { new: "New", qualified: "Qualified", contacted: "Contacted", won: "Won", lost: "Lost" };
+export const ROLE_LABELS: Record<Role, string> = { admin: "Administrator", editor: "Editor", viewer: "Viewer" };
+export const PROJECT_TYPES: Record<string, string> = { web: "Website / web app", mobile: "Mobile app", desktop: "Desktop software", game: "Video game", design: "Design / UI-UX", other: "Other" };
+export const BUDGETS: Record<string, string> = { "<10k": "Under €10k", "10-30k": "€10k–30k", "30-80k": "€30k–80k", "80k+": "€80k and more", unknown: "Not sure yet" };
+export const TRIAGE_STATUS_LABELS: Record<Lead["triageStatus"], string> = { pending: "Analysis in progress", done: "Analysed", failed: "Analysis failed", skipped: "Not analysed" };

@@ -38,7 +38,7 @@ export class ToastsComponent {
       <div #box class="modal" [class.wide]="wide()" role="dialog" aria-modal="true" [attr.aria-label]="title()">
         <header>
           <h2>{{ title() }}</h2>
-          <button class="icon-btn" type="button" (click)="closed.emit()" aria-label="Fermer">✕</button>
+          <button class="icon-btn" type="button" (click)="closed.emit()" aria-label="Close">✕</button>
         </header>
         <ng-content />
       </div>
@@ -78,11 +78,11 @@ export class Confirm {
   imports: [ModalComponent],
   template: `
     @if (confirm.pending(); as p) {
-      <dd-modal title="Confirmer" (closed)="confirm.close(false)">
+      <dd-modal title="Please confirm" (closed)="confirm.close(false)">
         <p>{{ p.message }}</p>
         <div class="row end">
-          <button class="btn ghost" (click)="confirm.close(false)">Annuler</button>
-          <button class="btn danger" (click)="confirm.close(true)">Confirmer</button>
+          <button class="btn ghost" (click)="confirm.close(false)">Cancel</button>
+          <button class="btn danger" (click)="confirm.close(true)">Confirm</button>
         </div>
       </dd-modal>
     }`,
@@ -91,7 +91,7 @@ export class ConfirmComponent {
   confirm = inject(Confirm);
 }
 
-/** The DevDhia wordmark: « Dev » + « Dhia » in the accent colour. */
+/** The DevDhia wordmark: "Dev" + "Dhia" in the accent colour. */
 @Component({
   selector: "dd-logo",
   template: `<span class="logo" [class.big]="big()"><span class="dev">Dev</span><span class="dhia">Dhia</span></span>`,

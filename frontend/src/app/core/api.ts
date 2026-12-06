@@ -29,10 +29,13 @@ export class Api {
     } catch (e) {
       if (e instanceof HttpErrorResponse) {
         const err = e.error?.error ?? {};
-        const apiErr = new ApiError(e.status, err.code ?? "error", err.message ?? (e.status === 0 ? "Serveur injoignable" : `Erreur ${e.status}`), err.details ?? []);
+        const apiErr = new ApiError(e.status, err.code ?? "error", err.message ?? (e.status === 0 ? "The server cannot be reached. Check your connection." : `Error ${e.status}`), err.details ?? []);
         if (e.status === 401 && !url.startsWith("/api/auth/")) {
           inject_session_reset?.();
-          void this.router.navigate(["/connexion"], { queryParams: { retour: this.router.url } });
+          void this.router.navigate(["/login"], { queryParams: { next: this.router.url } });
+        }
+        if (e.status === 403 && apiErr.code === "twofa_required" && !this.router.url.startsWith("/admin/account")) {
+          void this.router.navigate(["/admin/account"], { queryParams: { setup2fa: 1 } });
         }
         throw apiErr;
       }
@@ -79,8 +82,8 @@ export class Session {
     }
   }
 
-  async login(email: string, password: string): Promise<void> {
-    const { user } = await this.api.post<{ user: SessionUser }>("/api/auth/login", { email, password });
+  async login(email: string, password: string, otp?: string): Promise<void> {
+    const { user } = await this.api.post<{ user: SessionUser }>("/api/auth/login", otp ? { email, password, otp } : { email, password });
     this.user.set(user);
     this.checked.set(true);
   }

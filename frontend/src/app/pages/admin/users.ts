@@ -11,47 +11,47 @@ interface U { id: number; email: string; name: string; role: Role; disabled: boo
   selector: "dd-users",
   imports: [FormsModule, ModalComponent, DatePipe],
   template: `
-    <div class="page-head"><h1>Utilisateurs</h1><button class="btn" (click)="open(null)">+ Inviter</button></div>
+    <div class="page-head"><h1>Users</h1><button class="btn" (click)="open(null)">+ Add a user</button></div>
     <ul class="role-help">
-      <li><b>Administrateur</b> : tout, y compris utilisateurs, paramètres IA et journal d'audit</li>
-      <li><b>Éditeur</b> : équipe, écrans, épisodes, demandes de projet et studio IA</li>
-      <li><b>Lecteur</b> : lecture seule du back-office</li>
+      <li><b>Administrator</b>: everything, including users, settings and the audit log (two-factor authentication required)</li>
+      <li><b>Editor</b>: team, screens, episodes, project requests, case studies and the AI studio</li>
+      <li><b>Viewer</b>: read-only access to the back-office</li>
     </ul>
     <table class="table">
-      <thead><tr><th>Nom</th><th>Email</th><th>Rôle</th><th>État</th><th>Dernière connexion</th><th><span class="sr-only">Actions</span></th></tr></thead>
+      <thead><tr><th scope="col">Name</th><th scope="col">E-mail</th><th scope="col">Role</th><th scope="col">State</th><th scope="col">Last sign-in</th><th><span class="sr-only">Actions</span></th></tr></thead>
       <tbody>
         @for (u of list(); track u.id) {
           <tr>
-            <td><b>{{ u.name }}</b>@if (u.id === session.user()?.id) { <span class="mut"> (vous)</span> }</td>
+            <td><b>{{ u.name }}</b>@if (u.id === session.user()?.id) { <span class="mut"> (you)</span> }</td>
             <td>{{ u.email }}</td>
             <td>{{ labels[u.role] }}</td>
             <td>
-              @if (u.disabled) { <span class="pill st-idea">Désactivé</span> }
-              @else if (u.locked) { <span class="pill warn">Verrouillé</span> }
-              @else { <span class="pill st-published">Actif</span> }
+              @if (u.disabled) { <span class="pill st-idea">Disabled</span> }
+              @else if (u.locked) { <span class="pill warn">Locked</span> }
+              @else { <span class="pill st-published">Active</span> }
             </td>
-            <td class="mono small">{{ u.lastLoginAt ? (u.lastLoginAt | date: 'dd/MM/yyyy HH:mm') : '—' }}</td>
+            <td class="mono small">{{ u.lastLoginAt ? (u.lastLoginAt | date: 'MMM d, y HH:mm') : '—' }}</td>
             <td class="actions">
-              @if (u.locked) { <button class="btn ghost sm" (click)="unlock(u)">Déverrouiller</button> }
-              <button class="btn ghost sm" (click)="open(u)">Modifier</button>
+              @if (u.locked) { <button class="btn ghost sm" (click)="unlock(u)">Unlock</button> }
+              <button class="btn ghost sm" (click)="open(u)">Edit</button>
             </td>
           </tr>
         }
       </tbody>
     </table>
     @if (editing(); as ed) {
-      <dd-modal [title]="ed.id ? 'Modifier ' + form.name : 'Nouvel utilisateur'" (closed)="editing.set(null)">
+      <dd-modal [title]="ed.id ? 'Edit ' + form.name : 'New user'" (closed)="editing.set(null)">
         <form class="form-grid" (ngSubmit)="save()">
-          <div class="field" [class.has-error]="errors()['email']"><label for="ue">Email</label><input id="ue" type="email" name="email" [disabled]="!!ed.id" [(ngModel)]="form.email" /><small class="err">{{ errors()['email'] }}</small></div>
-          <div class="field" [class.has-error]="errors()['name']"><label for="un">Nom</label><input id="un" name="name" [(ngModel)]="form.name" /><small class="err">{{ errors()['name'] }}</small></div>
-          <div class="field"><label for="ur">Rôle</label><select id="ur" name="role" [(ngModel)]="form.role">@for (r of roles; track r) { <option [value]="r">{{ labels[r] }}</option> }</select></div>
+          <div class="field" [class.has-error]="errors()['email']"><label for="ue">E-mail</label><input id="ue" type="email" name="email" [disabled]="!!ed.id" [(ngModel)]="form.email" /><small class="err">{{ errors()['email'] }}</small></div>
+          <div class="field" [class.has-error]="errors()['name']"><label for="un">Name</label><input id="un" name="name" [(ngModel)]="form.name" /><small class="err">{{ errors()['name'] }}</small></div>
+          <div class="field"><label for="ur">Role</label><select id="ur" name="role" [(ngModel)]="form.role">@for (r of roles; track r) { <option [value]="r">{{ labels[r] }}</option> }</select></div>
           <div class="field" [class.has-error]="errors()['password']">
-            <label for="up">{{ ed.id ? 'Nouveau mot de passe (facultatif)' : 'Mot de passe initial' }}</label>
+            <label for="up">{{ ed.id ? 'New password (optional)' : 'Initial password' }}</label>
             <input id="up" type="password" name="password" autocomplete="new-password" [(ngModel)]="form.password" />
-            <small class="hint">12 caractères min., majuscule, minuscule, chiffre</small><small class="err">{{ errors()['password'] }}</small>
+            <small class="hint">At least 12 characters, with an uppercase letter, a lowercase letter and a digit</small><small class="err">{{ errors()['password'] }}</small>
           </div>
-          @if (ed.id) { <label class="check span2"><input type="checkbox" name="disabled" [(ngModel)]="form.disabled" /> Compte désactivé (déconnecte immédiatement)</label> }
-          <div class="row end span2"><button type="button" class="btn ghost" (click)="editing.set(null)">Annuler</button><button class="btn">Enregistrer</button></div>
+          @if (ed.id) { <label class="check span2"><input type="checkbox" name="disabled" [(ngModel)]="form.disabled" /> Account disabled (signs the user out immediately)</label> }
+          <div class="row end span2"><button type="button" class="btn ghost" (click)="editing.set(null)">Cancel</button><button class="btn">Save</button></div>
         </form>
       </dd-modal>
     }`,
@@ -81,7 +81,7 @@ export default class UsersComponent {
     try {
       if (id) await this.api.put(`/api/users/${id}`, { name: this.form.name, role: this.form.role, disabled: this.form.disabled, password: this.form.password });
       else await this.api.post("/api/users", { email: this.form.email, name: this.form.name, role: this.form.role, password: this.form.password });
-      this.toasts.ok("Utilisateur enregistré");
+      this.toasts.ok("User saved");
       this.editing.set(null);
       await this.load();
     } catch (e) {
@@ -93,7 +93,7 @@ export default class UsersComponent {
   async unlock(u: U) {
     try {
       await this.api.post(`/api/users/${u.id}/unlock`);
-      this.toasts.ok("Compte déverrouillé");
+      this.toasts.ok("Account unlocked");
       await this.load();
     } catch (e) {
       this.toasts.error(e);

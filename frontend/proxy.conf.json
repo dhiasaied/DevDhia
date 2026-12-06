@@ -1,1 +1,5 @@
-{ "/api": { "target": "http://127.0.0.1:8010", "secure": false, "changeOrigin": false } }
+{
+  "/api": { "target": "http://127.0.0.1:8010", "secure": false, "changeOrigin": false },
+  "/sitemap.xml": { "target": "http://127.0.0.1:8010", "secure": false, "changeOrigin": false },
+  "/robots.txt": { "target": "http://127.0.0.1:8010", "secure": false, "changeOrigin": false }
+}

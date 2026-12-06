@@ -87,11 +87,22 @@ describe("subtitles and checklist", () => {
         expect(c.end).toBeLessThanOrEqual(s.end);
       }
     }
-    expect(subtitleAt(shots, 0.5)?.words.join(" ")).toContain("Ce");
+    expect(subtitleAt(shots, 0.5)?.words.join(" ")).toContain("This");
   });
   it("the pilot passes every automatic quality check; a broken script does not", () => {
-    expect(qualityChecks(shots, "Commente DEVDHIA").filter((c) => !c.ok)).toEqual([]);
+    expect(qualityChecks(shots, "Comment DEVDHIA").filter((c) => !c.ok)).toEqual([]);
     const ids = qualityChecks(shots.slice(0, 5), "").filter((c) => !c.ok).map((c) => c.id);
     expect(ids).toEqual(expect.arrayContaining(["loop", "cta", "duration"]));
+  });
+});
+
+describe("quality checklist (English)", () => {
+  it("counts English number words in the voice-over", async () => {
+    const { qualityChecks } = await import("../core/checklist");
+    const stop = (voice: string) => ({ start: 0, end: 4, roomId: "web", move: "dolly" as const, image: "", voice, onScreen: "Web" });
+    const ok = qualityChecks([stop("Twelve developers ship daily"), stop("nothing here")], "Comment DEVDHIA").find((c) => c.id === "numbers");
+    expect(ok?.ok).toBe(true);
+    const ko = qualityChecks([stop("no figures"), stop("still none")], "").find((c) => c.id === "numbers");
+    expect(ko?.ok).toBe(false);
   });
 });

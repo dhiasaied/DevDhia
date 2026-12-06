@@ -49,7 +49,7 @@ export class SceneEngine {
     this.renderer.shadowMap.type = THREE.PCFSoftShadowMap;
     this.renderer.toneMapping = THREE.ACESFilmicToneMapping;
     this.renderer.toneMappingExposure = 1.05;
-    this.renderer.domElement.setAttribute("aria-label", "Le bâtiment DevDhia en 3D");
+    this.renderer.domElement.setAttribute("aria-label", "The DevDhia building in 3D. Click a room to visit it.");
     this.renderer.domElement.setAttribute("role", "img");
     host.appendChild(this.renderer.domElement);
 

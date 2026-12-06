@@ -30,13 +30,15 @@ final class PurgeLeadsCommand extends Command
     {
         $months = $this->settings->leadRetentionMonths();
         $cutoff = new \DateTimeImmutable("-{$months} months");
-        $qb = $this->em->createQueryBuilder()->from('App\Entity\Lead', 'l')->where('l.createdAt < :c')->setParameter('c', $cutoff);
+        $qb = $this->em->createQueryBuilder()->from('App\Entity\Lead', 'l')->where('l.createdAt < :c')->setParameter('c', $cutoff)
+            // won requests became client records (contract basis): they leave the lead retention schedule
+            ->andWhere('l.status != :won')->setParameter('won', 'won');
         $count = (int) (clone $qb)->select('COUNT(l.id)')->getQuery()->getSingleScalarResult();
         if (!$input->getOption('dry-run') && $count > 0) {
             $qb->delete()->getQuery()->execute();
             $this->audit->log('lead.retention_purge', "{$count} requests", ['before' => $cutoff->format('Y-m-d'), 'months' => $months], 'system');
         }
-        (new SymfonyStyle($input, $output))->success(sprintf('%s %d project request(s) older than %d months.', $input->getOption('dry-run') ? 'Would delete' : 'Deleted', $count, $months));
+        (new SymfonyStyle($input, $output))->success(sprintf('%s %d project request(s) older than %d months (won requests are kept).', $input->getOption('dry-run') ? 'Would delete' : 'Deleted', $count, $months));
         return Command::SUCCESS;
     }
 }

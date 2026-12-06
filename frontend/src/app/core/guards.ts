@@ -8,7 +8,7 @@ export const requireRole = (min: Role): CanActivateFn => async (_route, state) =
   const session = inject(Session);
   const router = inject(Router);
   await session.load();
-  if (!session.user()) return router.createUrlTree(["/connexion"], { queryParams: { retour: state.url } });
+  if (!session.user()) return router.createUrlTree(["/login"], { queryParams: { next: state.url } });
   if (!session.can(min)) return router.createUrlTree(["/admin"]);
   return true;
 };

@@ -9,6 +9,7 @@
  * The video has no audio track: lay the voice-over and music on top in your editor.
  */
 import { spawn } from "node:child_process";
+import { totp } from "./totp.mjs";
 import { mkdirSync } from "node:fs";
 import path from "node:path";
 import { parseArgs } from "node:util";
@@ -53,7 +54,8 @@ try {
   const context = await browser.newContext({ viewport: { width: 1080, height: 1920 }, deviceScaleFactor: 1 });
   const login = await context.request.post(`${a.base}/api/auth/login`, {
     headers: { "x-devdhia": "1", "content-type": "application/json" },
-    data: { email, password },
+    // accounts with two-factor authentication: DEVDHIA_TOTP_SECRET (written by app:user:create --with-2fa)
+    data: process.env.DEVDHIA_TOTP_SECRET ? { email, password, otp: totp(process.env.DEVDHIA_TOTP_SECRET) } : { email, password },
   });
   if (!login.ok()) throw new Error(`Login failed (${login.status()}): ${await login.text()}`);
 

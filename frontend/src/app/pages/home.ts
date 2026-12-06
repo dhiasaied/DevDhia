@@ -10,47 +10,50 @@ import { LogoComponent } from "../shared/ui";
   imports: [RouterLink, LogoComponent],
   host: { "(document:keydown.escape)": "select(null)" },
   template: `
-    <div class="hq">
+    <main class="hq" id="main">
       <div class="hq-canvas" #host></div>
 
       @if (error()) {
-        <div class="center-page overlay"><p class="err">Impossible de charger le bâtiment : {{ error() }}</p></div>
+        <div class="center-page overlay"><p class="err">The building could not be loaded: {{ error() }}</p></div>
       } @else if (!data()) {
-        <div class="center-page overlay"><div class="spinner"><span></span>Ouverture de DevDhia…</div></div>
+        <div class="center-page overlay"><div class="spinner"><span></span>Opening DevDhia…</div></div>
       }
 
       <header class="hq-top">
-        <a routerLink="/" class="brand-link" aria-label="DevDhia, accueil"><dd-logo /></a>
+        <a routerLink="/" class="brand-link" aria-label="DevDhia home"><dd-logo /></a>
         @if (data(); as d) {
           <div class="hq-stats">
-            <span><b>{{ d.employees.length }}</b> personnes</span>
-            <span><b>{{ d.departments.length }}</b> départements</span>
-            <span><b>3</b> niveaux</span>
+            <span><b>{{ d.employees.length }}</b> people</span>
+            <span><b>{{ d.departments.length }}</b> departments</span>
+            <span><b>3</b> floors</span>
           </div>
         }
-        <nav class="hq-nav">
-          <button class="btn ghost sm hide-sm" (click)="toggleBubbles()" [attr.aria-pressed]="bubbles()">{{ bubbles() ? 'Masquer' : 'Afficher' }} les bulles</button>
-          <button class="btn ghost sm hide-sm" (click)="select(null)" [disabled]="!focus()">Vue d'ensemble</button>
-          <a class="btn ghost sm" routerLink="/projet">Démarrer un projet</a>
-          <a class="btn sm" [routerLink]="session.user() ? '/admin' : '/connexion'">{{ session.user() ? 'Back-office' : 'Connexion' }}</a>
+        <nav class="hq-nav" aria-label="Main">
+          <a class="btn ghost sm hide-sm" routerLink="/services">Services</a>
+          <a class="btn ghost sm hide-sm" routerLink="/work">Work</a>
+          <a class="btn ghost sm hide-sm" routerLink="/contact">Contact</a>
+          <button class="btn ghost sm hide-sm" (click)="toggleBubbles()" [attr.aria-pressed]="bubbles()">{{ bubbles() ? 'Hide' : 'Show' }} speech bubbles</button>
+          <button class="btn ghost sm hide-sm" (click)="select(null)" [disabled]="!focus()">Overview</button>
+          <a class="btn ghost sm" routerLink="/project">Start a project</a>
+          <a class="btn sm" [routerLink]="session.user() ? '/admin' : '/login'">{{ session.user() ? 'Back-office' : 'Sign in' }}</a>
         </nav>
       </header>
 
       @if (intro() && data()) {
         <section class="intro" aria-labelledby="intro-title">
-          <p class="kicker">Studio de développement · Web · Mobile · Desktop · Jeux</p>
-          <h1 id="intro-title"><span>Ce n'est pas</span> <span>un jeu vidéo.</span></h1>
-          <p class="lead">C'est <b>DevDhia</b> : 50 personnes, 11 départements, un seul bâtiment. Entrez, cliquez une salle, regardez-nous construire.</p>
+          <p class="kicker">Software studio · Web · Mobile · Desktop · Games</p>
+          <h1 id="intro-title"><span>This is not</span> <span>a video game.</span></h1>
+          <p class="lead">It's <b>DevDhia</b>: 50 people, 11 departments, one building. Step inside, click a room and watch us build.</p>
           <div class="row">
-            <button class="btn lg" (click)="intro.set(false)">Explorer le bâtiment</button>
-            <a class="btn ghost lg" routerLink="/projet">Démarrer un projet</a>
+            <button class="btn lg" (click)="intro.set(false)">Explore the building</button>
+            <a class="btn ghost lg" routerLink="/project">Start a project</a>
           </div>
         </section>
       }
 
       @if (data(); as d) {
-        <aside class="team-panel" [class.hidden-intro]="intro()" [class.closed]="!panelOpen()" aria-label="Équipe">
-          <button class="team-toggle" (click)="panelOpen.set(!panelOpen())" [attr.aria-expanded]="panelOpen()">Équipe {{ panelOpen() ? '▾' : '▸' }}</button>
+        <aside class="team-panel" [class.hidden-intro]="intro()" [class.closed]="!panelOpen()" aria-label="Team">
+          <button class="team-toggle" (click)="panelOpen.set(!panelOpen())" [attr.aria-expanded]="panelOpen()">Team {{ panelOpen() ? '▾' : '▸' }}</button>
           @if (panelOpen()) {
             <ul>
               @for (dept of d.departments; track dept.id) {
@@ -71,8 +74,8 @@ import { LogoComponent } from "../shared/ui";
         <section class="room-card" [attr.aria-label]="r.name">
           <header>
             <span class="sw" [style.background]="r.color"></span>
-            <div><h2>{{ r.name }}</h2><p>Niveau {{ r.level }} · {{ r.description }}</p></div>
-            <button class="icon-btn" (click)="select(null)" aria-label="Fermer">✕</button>
+            <div><h2>{{ r.name }}</h2><p>Floor {{ r.level }} · {{ r.description }}</p></div>
+            <button class="icon-btn" (click)="select(null)" aria-label="Close">✕</button>
           </header>
           @if (r.metrics.length) {
             <dl class="metrics">
@@ -95,13 +98,13 @@ import { LogoComponent } from "../shared/ui";
 
       @if (alert(); as a) {
         <div class="retro-alert" role="alert">
-          <div class="bar"><span>{{ a.title }}</span><button (click)="alertIndex.set(null)" aria-label="Fermer">✕</button></div>
+          <div class="bar"><span>{{ a.title }}</span><button (click)="alertIndex.set(null)" aria-label="Close">✕</button></div>
           <div class="body"><span class="warn" aria-hidden="true">⚠</span><p><b>{{ a.title }}</b> {{ a.body }}</p></div>
           <div class="foot"><button (click)="alertIndex.set(null)">OK</button></div>
         </div>
       }
-      @if (!intro()) { <p class="hq-hint">Glissez pour tourner · molette pour zoomer · cliquez une salle · Échap pour revenir</p> }
-    </div>`,
+      @if (!intro()) { <p class="hq-hint">Drag to rotate · scroll to zoom · click a room · Esc to go back</p> }
+    </main>`,
 })
 export default class HomeComponent implements OnDestroy {
   private api = inject(Api);
@@ -163,7 +166,7 @@ export default class HomeComponent implements OnDestroy {
 
   private async load() {
     try {
-      this.data.set(await this.api.get<HqData>("/api/hq"));
+      this.data.set(await this.api.get<HqData>("/api/public/hq"));
     } catch (e) {
       if (!this.data()) this.error.set((e as Error).message);
     }

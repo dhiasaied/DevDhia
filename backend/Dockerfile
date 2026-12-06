@@ -1,6 +1,6 @@
-# DevDhia API — Symfony 7.4 on PHP-FPM 8.3 (PostgreSQL)
+# DevDhia API — Symfony 7.4 on PHP-FPM 8.3 (PostgreSQL); pg_dump for app:backup
 FROM php:8.3-fpm-alpine AS base
-RUN apk add --no-cache icu-libs libpq libsodium \
+RUN apk add --no-cache icu-libs libpq libsodium postgresql17-client \
  && apk add --no-cache --virtual .build $PHPIZE_DEPS icu-dev postgresql-dev libsodium-dev \
  && docker-php-ext-install -j"$(nproc)" intl pdo_pgsql opcache \
  && apk del .build

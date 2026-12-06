@@ -1,6 +1,32 @@
-# DevDhia production-like stack: PostgreSQL + Symfony API (PHP-FPM) + Angular/Nginx.
+# DevDhia production stack: PostgreSQL + Symfony API (PHP-FPM) + Messenger worker/scheduler + Angular/Nginx.
 # 1) cp .env.example .env and fill every value   2) docker compose up -d --build   3) http://localhost:8080
-# Put a TLS reverse proxy (Caddy, Traefik, Nginx) in front for HTTPS.
+# Put a TLS reverse proxy (Caddy, Traefik, Nginx) in front for HTTPS: cookies are Secure-only in prod.
+x-api-env: &api-env
+  APP_ENV: prod
+  APP_SECRET: ${APP_SECRET:?set APP_SECRET}
+  APP_ENCRYPTION_KEY: ${APP_ENCRYPTION_KEY:?set APP_ENCRYPTION_KEY}
+  APP_URL: ${APP_URL:?set APP_URL (public https URL)}
+  DATABASE_URL: postgresql://devdhia:${POSTGRES_PASSWORD}@db:5432/devdhia?serverVersion=17&charset=utf8
+  APP_ORIGINS: ${APP_ORIGINS:?set APP_ORIGINS}
+  TRUSTED_PROXIES: ${TRUSTED_PROXIES:-172.16.0.0/12,10.0.0.0/8,192.168.0.0/16}
+  MESSENGER_TRANSPORT_DSN: doctrine://default?auto_setup=0
+  MAILER_DSN: ${MAILER_DSN:?set MAILER_DSN (smtp://user:pass@host:587)}
+  MAILER_FROM: ${MAILER_FROM:?set MAILER_FROM}
+  ALERT_EMAIL: ${ALERT_EMAIL:-}
+  TURNSTILE_SITE_KEY: ${TURNSTILE_SITE_KEY:?set TURNSTILE_SITE_KEY}
+  TURNSTILE_SECRET_KEY: ${TURNSTILE_SECRET_KEY:?set TURNSTILE_SECRET_KEY}
+  HEALTH_TOKEN: ${HEALTH_TOKEN:-}
+  AI_MODEL: ${AI_MODEL:-claude-opus-5-5}
+  AI_TIMEOUT_SECONDS: ${AI_TIMEOUT_SECONDS:-60}
+  ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
+  CONTACT_EMAIL: ${CONTACT_EMAIL:-}
+  CONTACT_WHATSAPP: ${CONTACT_WHATSAPP:-}
+  CONTACT_LINKEDIN: ${CONTACT_LINKEDIN:-}
+  ADMIN_EMAIL: ${ADMIN_EMAIL:-admin@devdhia.local}
+  ADMIN_PASSWORD: ${ADMIN_PASSWORD:?set ADMIN_PASSWORD}
+  BACKUP_DIR: /backups
+  BACKUP_KEEP_DAYS: ${BACKUP_KEEP_DAYS:-14}
+
 services:
   db:
     image: postgres:17-alpine
@@ -20,20 +46,28 @@ services:
     restart: unless-stopped
     depends_on:
       db: { condition: service_healthy }
-    environment:
-      APP_ENV: prod
-      APP_SECRET: ${APP_SECRET:?set APP_SECRET}
-      APP_ENCRYPTION_KEY: ${APP_ENCRYPTION_KEY:?set APP_ENCRYPTION_KEY}
-      DATABASE_URL: postgresql://devdhia:${POSTGRES_PASSWORD}@db:5432/devdhia?serverVersion=17&charset=utf8
-      APP_ORIGINS: ${APP_ORIGINS:-http://localhost:8080}
-      TRUSTED_PROXIES: ${TRUSTED_PROXIES:-172.16.0.0/12,10.0.0.0/8,192.168.0.0/16}
-      AI_MODEL: ${AI_MODEL:-claude-opus-5-5}
-      ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
-      ADMIN_EMAIL: ${ADMIN_EMAIL:-admin@devdhia.local}
-      ADMIN_PASSWORD: ${ADMIN_PASSWORD:?set ADMIN_PASSWORD}
+    environment: *api-env
     read_only: true
     tmpfs: [/tmp, /app/var/cache/prod/pools, /app/var/log]
     security_opt: ["no-new-privileges:true"]
+
+  # async AI triage + e-mails, and the daily scheduler (lead retention purge 03:15, database backup 03:30)
+  worker:
+    build: ./backend
+    restart: unless-stopped
+    depends_on:
+      api: { condition: service_started }
+    environment:
+      <<: *api-env
+      RUN_MIGRATIONS: "0"
+    command: ["php", "bin/console", "messenger:consume", "async", "scheduler_default", "--time-limit=3600", "--memory-limit=192M", "-v"]
+    volumes: [backups:/backups]
+    read_only: true
+    tmpfs: [/tmp, /app/var/cache/prod/pools, /app/var/log]
+    security_opt: ["no-new-privileges:true"]
+    healthcheck:
+      test: ["CMD", "php", "-r", "exit(0);"]
+      interval: 60s
 
   web:
     build: ./frontend
@@ -44,3 +78,4 @@ services:
 
 volumes:
   pgdata:
+  backups:

@@ -2,6 +2,7 @@
 
 namespace App\Mailer;
 
+use Symfony\Component\DependencyInjection\Attribute\AutoconfigureTag;
 use Symfony\Component\DependencyInjection\Attribute\Autowire;
 use Symfony\Component\Mailer\Exception\UnsupportedSchemeException;
 use Symfony\Component\Mailer\SentMessage;
@@ -14,6 +15,7 @@ use Symfony\Component\Mailer\Transport\TransportInterface;
  * Development-only mailer transport (`MAILER_DSN=file://default`): every e-mail is written to
  * var/mail/<date>-<id>.eml instead of being sent, so it can be opened in any mail client.
  */
+#[AutoconfigureTag('mailer.transport_factory')]
 final class FileTransportFactory implements TransportFactoryInterface
 {
     public function __construct(#[Autowire('%kernel.project_dir%/var/mail')] private string $dir) {}

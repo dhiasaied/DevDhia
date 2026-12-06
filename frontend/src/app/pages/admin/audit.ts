@@ -9,13 +9,13 @@ const PAGE = 50;
   selector: "dd-audit",
   imports: [DatePipe, JsonPipe],
   template: `
-    <h1>Journal d'audit <span class="mut">({{ total() }})</span></h1>
+    <h1>Audit log <span class="mut">({{ total() }})</span></h1>
     <table class="table">
-      <thead><tr><th>Date</th><th>Utilisateur</th><th>Action</th><th>Cible</th><th>IP</th><th>Détails</th></tr></thead>
+      <thead><tr><th scope="col">Date</th><th scope="col">User</th><th scope="col">Action</th><th scope="col">Target</th><th scope="col">IP</th><th scope="col">Details</th></tr></thead>
       <tbody>
         @for (a of items(); track a.id) {
           <tr>
-            <td class="mono small">{{ a.at | date: 'dd/MM/yyyy HH:mm:ss' }}</td>
+            <td class="mono small">{{ a.at | date: 'MMM d, y HH:mm:ss' }}</td>
             <td>{{ a.userEmail ?? '—' }}</td>
             <td><code [class.danger-text]="a.action.includes('failed') || a.action.includes('locked') || a.action.includes('throttled')">{{ a.action }}</code></td>
             <td>{{ a.target }}</td>
@@ -26,9 +26,9 @@ const PAGE = 50;
       </tbody>
     </table>
     <div class="row">
-      <button class="btn ghost sm" [disabled]="offset() === 0" (click)="go(offset() - page)">← Plus récents</button>
+      <button class="btn ghost sm" [disabled]="offset() === 0" (click)="go(offset() - page)">← Newer</button>
       <span class="mut">{{ offset() + 1 }}–{{ min(offset() + page, total()) }} / {{ total() }}</span>
-      <button class="btn ghost sm" [disabled]="offset() + page >= total()" (click)="go(offset() + page)">Plus anciens →</button>
+      <button class="btn ghost sm" [disabled]="offset() + page >= total()" (click)="go(offset() + page)">Older →</button>
     </div>`,
 })
 export default class AuditComponent {
