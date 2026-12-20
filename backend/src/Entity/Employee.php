@@ -30,17 +30,20 @@ class Employee
         public string $status = 'coding',
         #[ORM\Column(length: 80)]
         public string $statusText = '',
+        #[ORM\Column(length: 40, options: ['default' => ''])]
+        public string $lastName = '',
     ) {
         $this->updatedAt = new \DateTimeImmutable();
     }
 
     public function getId(): ?int { return $this->id; }
+    public function fullName(): string { return trim("{$this->firstName} {$this->lastName}"); }
     public function touch(): void { $this->updatedAt = new \DateTimeImmutable(); }
 
     public function toArray(): array
     {
         return [
-            'id' => $this->id, 'firstName' => $this->firstName, 'role' => $this->role, 'departmentId' => $this->department->id,
+            'id' => $this->id, 'firstName' => $this->firstName, 'lastName' => $this->lastName, 'role' => $this->role, 'departmentId' => $this->department->id,
             'team' => $this->team, 'status' => $this->status, 'statusText' => $this->statusText,
         ];
     }

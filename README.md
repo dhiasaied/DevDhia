@@ -65,7 +65,7 @@ The whole interface is in English. Seed content — departments, head-counts, th
 ### Public website
 
 - **Cinematic introduction** — a headline over the 3D building, which shifts aside on wide screens to leave room for the text.
-- **Explorable 3D headquarters** — 3 floors and 15 rooms in department colours; 50 animated low-poly characters with job accessories, status dots, name badges (*First name · Role*) and speech bubbles.
+- **Explorable 3D headquarters** — 3 floors and 15 rooms in department colours; 50 animated low-poly characters with job accessories, status dots, name badges (*Full name · Role*) and speech bubbles.
 - **Room focus** — click a room (or a department in the *Team* panel) and the camera glides to it while the floors above are hidden; a side card shows the room's live screen figures and its people.
 - **Living details** — scrolling code on desk monitors, a Kanban ticket moving across the board, a blinking phone wall, server-rack LEDs, a rotating client globe, a neon logo and a coffee machine permanently *OUT OF ORDER*; periodic retro notification gags.
 - **Start a project** (`/project`) — project-type and budget chips, inline validation, GDPR consent, a Cloudflare Turnstile check, a `DD-00001` reference on screen and by e-mail, and the contact details on the confirmation screen.

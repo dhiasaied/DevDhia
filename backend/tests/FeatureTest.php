@@ -293,9 +293,11 @@ final class FeatureTest extends ApiTestCase
     public function testBackupCommandWritesAFile(): void
     {
         $dir = static::getContainer()->getParameter('kernel.project_dir') . '/var/backups-test';
-        $before = count(glob($dir . '/devdhia-*') ?: []);
+        $start = time() - 1;
         $out = $this->console('app:backup');
         self::assertStringContainsString('Backup written', $out);
-        self::assertGreaterThan($before, count(glob($dir . '/devdhia-*') ?: []));
+        // Expired backups are pruned in the same run, so look for the fresh file rather than counting.
+        $fresh = array_filter(glob($dir . '/devdhia-*') ?: [], fn ($f) => filemtime($f) >= $start);
+        self::assertNotEmpty($fresh);
     }
 }

@@ -3,7 +3,7 @@
  * Every animated object registers an updater (t = scene time in seconds) so frames are reproducible.
  */
 import * as THREE from "three";
-import { STATUS_COLORS, type Department, type Employee, type PropKind, type Room } from "../core/domain";
+import { STATUS_COLORS, fullName, type Department, type Employee, type PropKind, type Room } from "../core/domain";
 import { LEVEL_H, WALL_H, roomBox, wallScreenRect, type RoomBox, type Seat } from "./layout";
 import { codeTexture, labelTexture, logoTexture, panelTexture, screenTexture, signTexture } from "./textures";
 
@@ -452,8 +452,8 @@ export function buildCharacter(seat: Seat, color: string, level: number): BuiltC
   if (acc === "gamepad" && seat.kind === "couch") body.add(box(0.24, 0.05, 0.12, std("#111111"), 0, torsoY + 0.1, 0.32));
   if (acc === "lock") body.add(box(0.1, 0.12, 0.05, std("#facc15", { metalness: 0.6 }), 0.22, torsoY - 0.1, 0.12));
 
-  // sprites: badge « Prénom · Rôle » + status dot, and speech bubble
-  const badge = sprite(`${e.firstName} · ${e.role}`, "badge", torsoY + 0.95, color, STATUS_COLORS[e.status]);
+  // sprites: badge "Full name · Role" + status dot, and speech bubble
+  const badge = sprite(`${fullName(e)} · ${e.role}`, "badge", torsoY + 0.95, color, STATUS_COLORS[e.status]);
   const bubble = e.statusText ? sprite(`${e.firstName} : ${e.statusText}`, "bubble", torsoY + 1.05) : null;
   badge.visible = false;
   person.add(badge);

@@ -175,10 +175,12 @@ final class ApiTest extends ApiTestCase
     public function testEditorManagesContentButNotUsers(): void
     {
         $this->login(self::EDITOR);
-        [$s, $e] = $this->api('POST', '/api/employees', $this->newEmployee());
+        [$s, $e] = $this->api('POST', '/api/employees', ['lastName' => 'Morales'] + $this->newEmployee());
         self::assertSame(201, $s);
-        [$s] = $this->api('PUT', "/api/employees/{$e['id']}", ['statusText' => 'Code review'] + $this->newEmployee());
+        self::assertSame('Morales', $e['lastName']);
+        [$s, $e2] = $this->api('PUT', "/api/employees/{$e['id']}", ['statusText' => 'Code review', 'lastName' => 'Núñez'] + $this->newEmployee());
         self::assertSame(200, $s);
+        self::assertSame('Núñez', $e2['lastName']);
         [$s] = $this->api('DELETE', "/api/employees/{$e['id']}");
         self::assertSame(204, $s);
         foreach (['/api/users', '/api/settings', '/api/audit', '/api/insights'] as $url) {

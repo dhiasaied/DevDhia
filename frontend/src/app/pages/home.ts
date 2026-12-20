@@ -1,7 +1,7 @@
 import { Component, ElementRef, NgZone, OnDestroy, computed, effect, inject, signal, viewChild } from "@angular/core";
 import { RouterLink } from "@angular/router";
 import { Api, Session } from "../core/api";
-import { STATUS_COLORS, STATUS_LABELS, type HqData } from "../core/domain";
+import { STATUS_COLORS, STATUS_LABELS, fullName, type HqData } from "../core/domain";
 import { SceneEngine } from "../scene/engine";
 import { LogoComponent } from "../shared/ui";
 
@@ -87,7 +87,7 @@ import { LogoComponent } from "../shared/ui";
               @for (p of members(r.departmentId); track p.id) {
                 <li>
                   <span class="dot" [style.background]="statusColors[p.status]" [title]="statusLabels[p.status]"></span>
-                  <b>{{ p.firstName }}</b> <span class="mut">· {{ p.role }}</span>
+                  <b>{{ full(p) }}</b> <span class="mut">· {{ p.role }}</span>
                   @if (p.statusText) { <span class="status-text">{{ p.statusText }}</span> }
                 </li>
               }
@@ -123,6 +123,7 @@ export default class HomeComponent implements OnDestroy {
   panelOpen = signal(typeof window === "undefined" || window.innerWidth > 760);
   alertIndex = signal<number | null>(null);
   statusColors = STATUS_COLORS;
+  full = fullName;
   statusLabels = STATUS_LABELS;
 
   roomOfDept = computed(() => new Map(this.data()?.rooms.filter((r) => r.departmentId).map((r) => [r.departmentId!, r.id]) ?? []));

@@ -84,7 +84,7 @@ final class StudioController extends AbstractController
     #[IsGranted('ROLE_EDITOR')]
     public function createEmployee(#[MapRequestPayload] EmployeeInput $in): JsonResponse
     {
-        $e = new Employee(trim($in->firstName), trim($in->role), $this->department($in->departmentId), trim($in->team), $in->status, trim($in->statusText));
+        $e = new Employee(trim($in->firstName), trim($in->role), $this->department($in->departmentId), trim($in->team), $in->status, trim($in->statusText), trim($in->lastName));
         $this->em->persist($e);
         $this->em->flush();
         $this->audit->log('employee.create', (string) $e->getId(), (array) $in);
@@ -97,6 +97,7 @@ final class StudioController extends AbstractController
     {
         $e = $this->em->find(Employee::class, $id) ?? throw $this->createNotFoundException('Team member not found');
         $e->firstName = trim($in->firstName);
+        $e->lastName = trim($in->lastName);
         $e->role = trim($in->role);
         $e->department = $this->department($in->departmentId);
         $e->team = trim($in->team);

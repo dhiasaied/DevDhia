@@ -18,5 +18,6 @@ final class EmployeeInput
         #[Assert\Length(max: 40)] public string $team = '',
         #[Assert\Choice(choices: Employee::STATUSES)] public string $status = 'coding',
         #[Assert\Length(max: 80)] public string $statusText = '',
+        #[Assert\Length(max: 40)] public string $lastName = '',
     ) {}
 }

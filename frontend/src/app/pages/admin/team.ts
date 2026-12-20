@@ -1,11 +1,11 @@
 import { Component, computed, inject, signal } from "@angular/core";
 import { FormsModule } from "@angular/forms";
 import { Api, ApiError, Session } from "../../core/api";
-import { STATUS_COLORS, STATUS_LABELS, STATUSES, type Department, type Employee, type Status } from "../../core/domain";
+import { STATUS_COLORS, STATUS_LABELS, STATUSES, fullName, type Department, type Employee, type Status } from "../../core/domain";
 import { Confirm, ModalComponent, Toasts } from "../../shared/ui";
 
 type EmployeeForm = Omit<Employee, "id">;
-const blank = (departmentId = "web"): EmployeeForm => ({ firstName: "", role: "", departmentId, team: "", status: "coding", statusText: "" });
+const blank = (departmentId = "web"): EmployeeForm => ({ firstName: "", lastName: "", role: "", departmentId, team: "", status: "coding", statusText: "" });
 
 /** The 50 characters of the building (PDF §04 casting). */
 @Component({
@@ -18,7 +18,7 @@ const blank = (departmentId = "web"): EmployeeForm => ({ firstName: "", role: ""
     </div>
     <div class="toolbar">
       <label class="sr-only" for="tq">Search</label>
-      <input id="tq" placeholder="Search a first name or role…" [ngModel]="q()" (ngModelChange)="q.set($event)" />
+      <input id="tq" placeholder="Search a name or role…" [ngModel]="q()" (ngModelChange)="q.set($event)" />
       <label class="sr-only" for="td">Department</label>
       <select id="td" [ngModel]="dept()" (ngModelChange)="dept.set($event)">
         <option value="">All departments</option>
@@ -26,11 +26,11 @@ const blank = (departmentId = "web"): EmployeeForm => ({ firstName: "", role: ""
       </select>
     </div>
     <table class="table">
-      <thead><tr><th scope="col">First name</th><th scope="col">Role (badge)</th><th scope="col">Department</th><th scope="col">Team</th><th scope="col">Status</th><th scope="col">Bubble</th>@if (session.isEditor()) { <th><span class="sr-only">Actions</span></th> }</tr></thead>
+      <thead><tr><th scope="col">Name</th><th scope="col">Role (badge)</th><th scope="col">Department</th><th scope="col">Team</th><th scope="col">Status</th><th scope="col">Bubble</th>@if (session.isEditor()) { <th><span class="sr-only">Actions</span></th> }</tr></thead>
       <tbody>
         @for (e of rows(); track e.id) {
           <tr>
-            <td><b>{{ e.firstName }}</b></td><td>{{ e.role }}</td>
+            <td><b>{{ full(e) }}</b></td><td>{{ e.role }}</td>
             <td><span class="sw" [style.background]="color(e.departmentId)"></span>{{ name(e.departmentId) }}</td>
             <td class="mut">{{ e.team || '—' }}</td>
             <td><span class="dot" [style.background]="colors[e.status]"></span>{{ labels[e.status] }}</td>
@@ -47,9 +47,10 @@ const blank = (departmentId = "web"): EmployeeForm => ({ firstName: "", role: ""
     </table>
 
     @if (editing(); as ed) {
-      <dd-modal [title]="ed.id ? 'Edit ' + form.firstName : 'New character'" (closed)="editing.set(null)">
+      <dd-modal [title]="ed.id ? 'Edit ' + full(form) : 'New character'" (closed)="editing.set(null)">
         <form class="form-grid" (ngSubmit)="save()">
           <div class="field" [class.has-error]="errors()['firstName']"><label for="ef">First name</label><input id="ef" name="firstName" maxlength="40" [(ngModel)]="form.firstName" /><small class="err">{{ errors()['firstName'] }}</small></div>
+          <div class="field" [class.has-error]="errors()['lastName']"><label for="el">Last name</label><input id="el" name="lastName" maxlength="40" [(ngModel)]="form.lastName" /><small class="err">{{ errors()['lastName'] }}</small></div>
           <div class="field" [class.has-error]="errors()['role']"><label for="er">Role shown on the badge</label><input id="er" name="role" maxlength="60" [(ngModel)]="form.role" /><small class="err">{{ errors()['role'] }}</small></div>
           <div class="field"><label for="ed">Department</label><select id="ed" name="departmentId" [(ngModel)]="form.departmentId">@for (d of depts(); track d.id) { <option [value]="d.id">{{ d.name }}</option> }</select></div>
           <div class="field"><label for="et">Team / desk cluster</label><input id="et" name="team" maxlength="40" placeholder="front, back, ios…" [(ngModel)]="form.team" /></div>
@@ -75,10 +76,11 @@ export default class TeamComponent {
   form: EmployeeForm = blank();
   statuses: Status[] = STATUSES;
   colors = STATUS_COLORS;
+  full = fullName;
   labels = STATUS_LABELS;
   target = computed(() => this.depts().reduce((s, d) => s + d.target, 0));
   rows = computed(() => this.list().filter((e) =>
-    (!this.dept() || e.departmentId === this.dept()) && (!this.q() || `${e.firstName} ${e.role}`.toLowerCase().includes(this.q().toLowerCase()))));
+    (!this.dept() || e.departmentId === this.dept()) && (!this.q() || `${fullName(e)} ${e.role}`.toLowerCase().includes(this.q().toLowerCase()))));
 
   constructor() {
     void this.load();
@@ -90,7 +92,7 @@ export default class TeamComponent {
 
   open(e: Employee | null) {
     this.errors.set({});
-    this.form = e ? { firstName: e.firstName, role: e.role, departmentId: e.departmentId, team: e.team, status: e.status, statusText: e.statusText } : blank(this.dept() || "web");
+    this.form = e ? { firstName: e.firstName, lastName: e.lastName ?? "", role: e.role, departmentId: e.departmentId, team: e.team, status: e.status, statusText: e.statusText } : blank(this.dept() || "web");
     this.editing.set({ id: e?.id ?? null });
   }
 
@@ -112,7 +114,7 @@ export default class TeamComponent {
   }
 
   async remove(e: Employee) {
-    if (!(await this.confirm.ask(`Delete ${e.firstName} (${e.role})? Their desk will disappear from the building.`))) return;
+    if (!(await this.confirm.ask(`Delete ${fullName(e)} (${e.role})? Their desk will disappear from the building.`))) return;
     try {
       await this.api.delete(`/api/employees/${e.id}`);
       this.toasts.ok("Deleted");

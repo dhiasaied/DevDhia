@@ -19,7 +19,10 @@ export interface Room {
   id: string; name: string; level: 1 | 2 | 3; col: number; row: number; cols: number; rows: number;
   departmentId: string | null; color: string; props: PropKind[]; description: string; metrics: Metric[];
 }
-export interface Employee { id: number; firstName: string; role: string; departmentId: string; team: string; status: Status; statusText: string }
+/** Display name: first + last name (last name may be empty for older records). */
+export const fullName = (e: Pick<Employee, "firstName" | "lastName">): string => `${e.firstName} ${e.lastName ?? ""}`.trim();
+
+export interface Employee { id: number; firstName: string; lastName: string; role: string; departmentId: string; team: string; status: Status; statusText: string }
 export interface Shot { id?: number; start: number; end: number; roomId: string; move: CameraMove; image: string; voice: string; onScreen: string }
 export interface Episode {
   id: number; number: number; title: string; hook: string; format: EpisodeFormat; content: string; status: EpisodeStatus;

@@ -14,6 +14,8 @@ const roomMap = new Map(rooms.map((r) => [r.id, r]));
 describe("DevDhia data (production plan)", () => {
   it("has 50 people split exactly as the 11 department targets", () => {
     expect(employees).toHaveLength(50);
+    expect(employees.every((e) => e.firstName && e.lastName)).toBe(true);
+    expect(new Set(employees.map((e) => `${e.firstName} ${e.lastName}`)).size).toBe(50);
     for (const d of data.departments) expect(employees.filter((e) => e.departmentId === d.id)).toHaveLength(d.target);
   });
   it("never mentions the old working title", () => {
@@ -44,8 +46,8 @@ describe("building layout", () => {
       expect(s.pos[2]).toBeGreaterThan(b.z0);
       expect(s.pos[2]).toBeLessThan(b.z1);
     }
-    expect(seats.filter((s) => s.kind === "queue").map((s) => s.employee.firstName).sort()).toEqual(["Emma", "Noah", "Yassine"]);
-    expect(seats.find((s) => s.employee.firstName === "Ilyes")!.kind).toBe("couch");
+    expect(seats.filter((s) => s.kind === "queue").map((s) => s.employee.firstName).sort()).toEqual(["Isabella", "Martín", "Mateo"]);
+    expect(seats.find((s) => s.employee.firstName === "Pablo")!.kind).toBe("couch");
   });
 
   it("the screen zoom aims at the wall screen and fits a 9:16 frame", () => {

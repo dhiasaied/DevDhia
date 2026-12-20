@@ -36,6 +36,9 @@ test("home: English intro, 3D building, team panel and room card", async ({ page
   await page.locator(".team-panel li button", { hasText: "Games" }).click();
   await expect(page.getByRole("heading", { name: "Game Studio" })).toBeVisible();
   await expect(page.locator(".room-card .people li")).toHaveCount(7);
+  await expect(page.locator(".room-card .people")).toContainText("Luis Acosta");
+  await expect(page.locator(".room-card .people")).toContainText("Pablo Montoya");
+  await expect(page.locator(".room-card .people")).not.toContainText(/Théo|Ilyes/);
   await page.waitForTimeout(1800);
   await snap(page, "02-home-room");
   await page.keyboard.press("Escape");
@@ -183,6 +186,8 @@ test.describe("signed in", () => {
       await expect(page.getByRole("heading", { level: 1, name: new RegExp(heading.replace("&", "&")) })).toBeVisible();
     }
     await expect(page.locator("tbody tr")).toHaveCount(50);
+    await expect(page.locator("tbody")).toContainText("Alejandro Morales");
+    await expect(page.locator("tbody")).toContainText("Patricia Lozano");
     await page.getByRole("link", { name: "My account", exact: true }).click();
     await expect(page.getByText("Two-factor authentication is mandatory for administrators")).toBeVisible();
   });

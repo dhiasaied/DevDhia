@@ -160,7 +160,7 @@ TXT;
         }, $rooms);
         $byDept = [];
         foreach ($this->em->getRepository(Employee::class)->findBy([], ['id' => 'ASC']) as $e) {
-            $byDept[$e->department->name][] = "{$e->firstName} ({$e->role})";
+            $byDept[$e->department->name][] = "{$e->fullName()} ({$e->role})";
         }
         $team = [];
         $count = 0;

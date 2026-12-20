@@ -59,7 +59,7 @@ final class InstallCommand extends Command
 
         if ($this->em->getRepository(User::class)->count([]) === 0) {
             $password = $this->adminPassword ?: 'Dd-' . rtrim(strtr(base64_encode(random_bytes(12)), '+/', '-_'), '=') . 'a1';
-            $admin = new User($this->adminEmail, 'Administrateur', 'admin');
+            $admin = new User($this->adminEmail, 'Administrator', 'admin');
             $admin->setPassword($this->hasher->hashPassword($admin, $password));
             $this->em->persist($admin);
             $this->em->flush();
@@ -99,7 +99,7 @@ final class InstallCommand extends Command
                 $r['departmentId'] ? $depts[$r['departmentId']] : null, $r['color'], $r['props'], $r['description'], $data['screens'][$r['id']] ?? []));
         }
         foreach ($data['employees'] as $e) {
-            $this->em->persist(new Employee($e['firstName'], $e['role'], $depts[$e['departmentId']], $e['team'], $e['status'], $e['statusText']));
+            $this->em->persist(new Employee($e['firstName'], $e['role'], $depts[$e['departmentId']], $e['team'], $e['status'], $e['statusText'], $e['lastName'] ?? ''));
         }
         $dates = self::schedule(self::SERIES_START, count($data['episodes']));
         foreach ($data['episodes'] as $i => $ep) {
