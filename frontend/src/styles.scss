@@ -276,6 +276,9 @@ a:has(> .logo) { text-decoration: none; }
 .intro h1 span { display: block; }
 .intro h1 span:last-child { background: linear-gradient(90deg, #fff 0%, var(--lamp) 45%, var(--acc) 100%); -webkit-background-clip: text; background-clip: text; color: transparent;
   background-size: 200% 100%; animation: shine 6s ease-in-out infinite; }
+/* short second line: the gradient spans the words only, and the key word is the solid orange accent */
+.intro h1 span:last-child { display: inline-block; }
+.intro h1 em { font-style: normal; color: var(--acc); -webkit-text-fill-color: var(--acc); }
 .intro .row { margin-top: 22px; flex-wrap: wrap; }
 @keyframes introIn { from { opacity: 0; transform: translateY(24px); filter: blur(6px); } }
 @keyframes shine { 50% { background-position: 100% 0; } }

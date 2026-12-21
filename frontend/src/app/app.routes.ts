@@ -10,7 +10,7 @@ export const routes: Routes = [
     path: "",
     loadComponent: () => import("./pages/home"),
     data: seo(
-      "DevDhia — the software company you can explore",
+      "DevDhia — Fifty builders. One building. Press start.",
       "DevDhia is a 50-person software development company — web, mobile, desktop and games — presented as an explorable 3D building. Start your project today.",
     ),
   },

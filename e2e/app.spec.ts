@@ -24,9 +24,9 @@ async function dismissCookies(page: Page) {
 
 test("home: English intro, 3D building, team panel and room card", async ({ page }) => {
   await page.goto("/");
-  await expect(page).toHaveTitle("DevDhia — the software company you can explore");
+  await expect(page).toHaveTitle("DevDhia — Fifty builders. One building. Press start.");
   await expect(page.locator("html")).toHaveAttribute("lang", "en");
-  await expect(page.getByRole("heading", { name: /This is not a video game/ })).toBeVisible();
+  await expect(page.getByRole("heading", { name: /Fifty builders\. One building\. Press start\./ })).toBeVisible();
   await expect(page.locator(".hq-canvas canvas")).toBeVisible({ timeout: 30_000 });
   await page.waitForTimeout(1500);
   await snap(page, "01-home-intro");
@@ -210,7 +210,7 @@ test.describe("signed in", () => {
     const page = await adminPage(browser, state);
     await page.goto("/admin/episodes");
     await expect(page.locator("tbody tr")).toHaveCount(16);
-    await page.getByRole("link", { name: "This is not a video game" }).click();
+    await page.getByRole("link", { name: "Fifty builders. One building. Press start." }).click();
     await expect(page.locator(".checks li.ok")).toHaveCount(9);
     await expect(page.locator(".table.shots tbody tr")).toHaveCount(13);
     await expect(page.locator(".ai-panel")).toContainText(/AI is not configured|Model:/);

@@ -1,7 +1,7 @@
 # DevDhia
 
-> **A 50-person software company you explore like a video game.**
-> An interactive 3D headquarters, an AI-assisted project intake, an English AI assistant and a complete, secured back-office — built with **Angular** and **Symfony**.
+> **Fifty builders. One building. Press start.**
+> A 50-person software company whose headquarters you can explore in 3D: an interactive building, an AI-assisted project intake, an English AI assistant and a complete, secured back-office — built with **Angular** and **Symfony**.
 
 ![Angular](https://img.shields.io/badge/Angular-22.3-DD0031?logo=angular&logoColor=white)
 ![Symfony](https://img.shields.io/badge/Symfony-7.4_LTS-000000?logo=symfony&logoColor=white)
@@ -509,7 +509,7 @@ This writes PNG captures of the home intro, a focused room, the Contact page, th
 
 ## Video Presentation
 
-DevDhia produces its own presentation video: the **pilot episode** — *"This is not a video game"*, a vertical tour of the building in 13 shots — is stored in the database and can be exported at any time:
+DevDhia produces its own presentation video: the **pilot episode** — *"Fifty builders. One building. Press start."*, a vertical tour of the building in 13 shots — is stored in the database and can be exported at any time:
 
 ```bash
 npm run render:reel -- --episode 1 --fps 30 --out renders/devdhia-episode-1.mp4

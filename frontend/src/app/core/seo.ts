@@ -12,7 +12,7 @@ export interface SeoData {
 }
 
 const DEFAULT: SeoData = {
-  title: "DevDhia — the software company you can explore",
+  title: "DevDhia — Fifty builders. One building. Press start.",
   description: "DevDhia is a 50-person software development company — web, mobile, desktop and games — presented as an explorable 3D building. Start your project today.",
 };
 

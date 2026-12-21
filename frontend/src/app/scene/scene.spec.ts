@@ -89,7 +89,7 @@ describe("subtitles and checklist", () => {
         expect(c.end).toBeLessThanOrEqual(s.end);
       }
     }
-    expect(subtitleAt(shots, 0.5)?.words.join(" ")).toContain("This");
+    expect(subtitleAt(shots, 0.5)?.words.join(" ")).toContain("Fifty");
   });
   it("the pilot passes every automatic quality check; a broken script does not", () => {
     expect(qualityChecks(shots, "Comment DEVDHIA").filter((c) => !c.ok)).toEqual([]);

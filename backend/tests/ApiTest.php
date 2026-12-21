@@ -19,7 +19,7 @@ final class ApiTest extends ApiTestCase
         foreach ($d['departments'] as $dept) {
             self::assertSame($dept['target'], $dept['actual'], $dept['name']);
         }
-        self::assertContains("This is not a video game. It's my dev company.", $d['hooks']);
+        self::assertContains("Fifty builders. One building. Press start.", $d['hooks']);
         [, $eps] = $this->api('GET', '/api/episodes');
         self::assertCount(16, $eps);
         self::assertSame(13, $eps[0]['shotCount']);

@@ -99,7 +99,7 @@
     { "firstName": "Patricia", "lastName": "Lozano", "role": "HR, admin & finance", "departmentId": "admin", "team": "", "status": "coding", "statusText": "" }
   ],
   "episodes": [
-    { "number": 1, "title": "This is not a video game", "hook": "This is not a video game. It's my dev company.", "format": "screen", "content": "Pilot: the full tour of the building." },
+    { "number": 1, "title": "Fifty builders. One building. Press start.", "hook": "Fifty builders. One building. Press start.", "format": "screen", "content": "Pilot: the full tour of the building." },
     { "number": 2, "title": "How an idea becomes an app in 6 weeks", "hook": "How an idea becomes an app in 6 weeks", "format": "screen", "content": "We follow a glowing ticket across the building: sales, PO, design, dev, QA, infra, client." },
     { "number": 3, "title": "11 web developers, 3 pods", "hook": "11 web developers, 3 pods", "format": "facecam", "content": "Front-end, back-end and full-stack: who does what, with which stack." },
     { "number": 4, "title": "The wall of 23 phones", "hook": "The wall of 23 phones", "format": "facecam", "content": "Mobile Lab: native or Flutter/React Native, and when to choose which." },
@@ -117,7 +117,7 @@
     { "number": 16, "title": "One part of this is real", "hook": "One part of this is real", "format": "facecam", "content": "Reveal: the real team and the real offices, compared with the model." }
   ],
   "pilotShots": [
-    { "start": 0, "end": 2, "roomId": "overview", "move": "orbit", "image": "Fast orbit around the building at night, 3 lit floors, 50 tiny characters moving.", "voice": "This is not a video game.", "onScreen": "THIS IS NOT A **GAME**" },
+    { "start": 0, "end": 2, "roomId": "overview", "move": "orbit", "image": "Fast orbit around the building at night, 3 lit floors, 50 tiny characters moving.", "voice": "Fifty builders. One building. Press start.", "onScreen": "PRESS **START**" },
     { "start": 2, "end": 5, "roomId": "hall", "move": "dolly", "image": "The DEVDHIA neon logo lights up in the lobby.", "voice": "It's my dev company: 50 people, 11 departments.", "onScreen": "**50** PEOPLE · **11** DEPARTMENTS" },
     { "start": 5, "end": 9, "roomId": "sales", "move": "dolly", "image": "Dive into the ground floor: Alejandra and Ignacio at the world map, a dot lights up on a country.", "voice": "Downstairs, sales bring the project in…", "onScreen": "SALES" },
     { "start": 9, "end": 13, "roomId": "pmo", "move": "dolly", "image": "Up to the glass roof: the war room, the Kanban fills up, Camila moves a ticket.", "voice": "…upstairs, project managers break it into tasks…", "onScreen": "PROJECT MANAGEMENT" },
@@ -131,9 +131,9 @@
     { "start": 44, "end": 50, "roomId": "direction", "move": "screen", "image": "Zoom into a screen in the leadership office: a real delivered project in demo.", "voice": "The result? This project, shipped in 6 weeks.", "onScreen": "SHIPPED IN **6** WEEKS" },
     { "start": 50, "end": 55, "roomId": "overview", "move": "pullback", "image": "Pull back to the opening shot (loop).", "voice": "Got a project? Comment DEVDHIA and I'll send you our portfolio.", "onScreen": "COMMENT **DEVDHIA**" }
   ],
-  "pilotCaption": "This is not a video game. This is DevDhia, our software company 🏢\n50 people · 11 departments · 1 building:\n– Web (11): front-end, back-end, full-stack\n– Mobile (7): Android, iOS, Flutter / React Native\n– Games (7): Unity, Unreal, game design\n– Design (6) · QA (4) · Desktop (3) · Infra & security (2)…\nWhich department would you join? 👇\nComment DEVDHIA to get our portfolio.\n#softwaredevelopment #startup #gamedev #flutter #webdev #buildinpublic",
+  "pilotCaption": "Fifty builders. One building. Press start. This is DevDhia, our software company 🏢\n50 people · 11 departments · 1 building:\n– Web (11): front-end, back-end, full-stack\n– Mobile (7): Android, iOS, Flutter / React Native\n– Games (7): Unity, Unreal, game design\n– Design (6) · QA (4) · Desktop (3) · Infra & security (2)…\nWhich department would you join? 👇\nComment DEVDHIA to get our portfolio.\n#softwaredevelopment #startup #gamedev #flutter #webdev #buildinpublic",
   "hookBank": [
-    "This is not a video game. It's my dev company.",
+    "Fifty builders. One building. Press start.",
     "50 employees, and I can watch them all work from here.",
     "My developers have a better office than I do.",
     "This is where we build your app, room by room.",

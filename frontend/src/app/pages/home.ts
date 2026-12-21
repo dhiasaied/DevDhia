@@ -42,7 +42,7 @@ import { LogoComponent } from "../shared/ui";
       @if (intro() && data()) {
         <section class="intro" aria-labelledby="intro-title">
           <p class="kicker">Software studio · Web · Mobile · Desktop · Games</p>
-          <h1 id="intro-title"><span>This is not</span> <span>a video game.</span></h1>
+          <h1 id="intro-title"><span>Fifty builders.</span> <span>One building.</span> <span>Press <em>start</em>.</span></h1>
           <p class="lead">It's <b>DevDhia</b>: 50 people, 11 departments, one building. Step inside, click a room and watch us build.</p>
           <div class="row">
             <button class="btn lg" (click)="intro.set(false)">Explore the building</button>
