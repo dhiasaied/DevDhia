@@ -70,7 +70,7 @@ The whole interface is in English. Seed content — departments, head-counts, th
 - **Living details** — scrolling code on desk monitors, a Kanban ticket moving across the board, a blinking phone wall, server-rack LEDs, a rotating client globe, a neon logo and a coffee machine permanently *OUT OF ORDER*; periodic retro notification gags.
 - **Start a project** (`/project`) — project-type and budget chips, inline validation, GDPR consent, a Cloudflare Turnstile check, a `DD-00001` reference on screen and by e-mail, and the contact details on the confirmation screen.
 - **Services** (`/services`) — what each of the 11 departments builds, from the back-office data.
-- **Work** (`/work`, `/work/:slug`) — published case studies (challenge, solution, results) and testimonials published only with the client's recorded consent.
+- **Work** (`/work`, `/work/:slug`) — published case studies (challenge, solution, results) and testimonials published only with the client's recorded consent. Both start empty and are filled from the back-office.
 - **Contact** (`/contact`) — e-mail, WhatsApp click-to-chat (`https://wa.me/…` with a pre-filled message) and LinkedIn. The e-mail address is never present in the page HTML: the API sends it split and reversed, and it is assembled only when the visitor clicks *Show e-mail address*.
 - **Privacy policy** (`/privacy`) — purposes, legal bases, processors, retention, cookies and data-subject rights; an informational cookie notice (no tracking cookies are set).
 - **AI assistant** — a chat widget that answers questions about DevDhia's services and process from the site's own data, identifies itself as an AI, refuses off-topic requests and personal data, and offers *Start a project* / *Contact the team* buttons. Shown only when an API key is configured and the assistant is enabled.
@@ -256,7 +256,7 @@ flowchart LR
 |---|---|
 | PHP ≥ 8.2 | Extensions: `pdo_sqlite` (development), `pdo_pgsql` (production), `sodium`, `ctype`, `iconv` (`intl` optional; the Docker image installs it) |
 | Composer 2 | Backend dependencies |
-| Node.js ≥ 20 and npm | Frontend, E2E tests and reel export |
+| Node.js 22 (≥ 22.22.3), 24 (≥ 24.15) or ≥ 26, and npm | Versions required by Angular CLI 22; used for the frontend, E2E tests and reel export |
 | Google Chrome | Used by Playwright for E2E tests and MP4 export |
 | ffmpeg | Only for MP4 export |
 | Docker + Docker Compose | Only for the containerised stack |
@@ -521,7 +521,7 @@ The `renders/` folder is git-ignored. The exported video has no audio track; the
 
 ## Performance & Optimization
 
-- **Lazy loading** — every page is a lazy route; three.js and the 3D engine load only with the pages that need them. Latest production build: initial bundle **370 kB (≈97 kB transferred)**, 3D chunk **559 kB (≈118 kB transferred)**.
+- **Lazy loading** — every page is a lazy route; three.js and the 3D engine load only with the pages that need them. Latest production build: initial bundle **401 kB (≈104 kB transferred)**, 3D chunk **559 kB (≈119 kB transferred)**.
 - **Bundle budgets** enforced at build time.
 - **Zoneless Angular** with signals — change detection runs only where state changes; the render loop runs outside Angular.
 - **Rendering** — shared geometries and cached materials, one shared scrolling-code texture for every monitor, textures disposed with the scene, pixel ratio capped at 2, animations skipped on hidden floors.
@@ -582,10 +582,14 @@ The `renders/` folder is git-ignored. The exported video has no audio track; the
 
 ## Author
 
-**Dhia Saied** — [LinkedIn](https://linkedin.com/in/saied-dhia)
+Dhia Eddine Saied - Full Stack Developer and UI/UX Designer
+
+* GitHub: [@dhiasaied](https://github.com/dhiasaied)
+* LinkedIn: [saied-dhia](https://www.linkedin.com/in/saied-dhia)
+* TikTok: [@devdhia](https://www.tiktok.com/@devdhia)
 
 ---
 
 ## License
 
-No license file is currently included in this repository. Until one is added, all rights are reserved by the author.
+© Dhia Eddine Saied — All Rights Reserved.
