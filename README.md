@@ -124,8 +124,8 @@ Every Claude call goes through a single client with a configurable timeout, two 
 | Symfony | 7.4 LTS | HTTP kernel, Security, Validator, Serializer, RateLimiter, Mailer, Messenger, Scheduler, Console |
 | Doctrine ORM / Migrations | 3.8 / 3.7 bundle | Persistence and a portable schema migration |
 | SQLite / PostgreSQL | — / 17 | Development and test database / production database |
-| Anthropic PHP SDK | 1.15 | Claude API client (structured outputs, server-side fallback) |
-| spomky-labs/otphp | 11.5 | TOTP two-factor authentication |
+| Anthropic PHP SDK | 1.25 | Claude API client (structured outputs, server-side fallback) |
+| spomky-labs/otphp | 11.6 | TOTP two-factor authentication |
 | Monolog | 4.1 bundle | Logging (`ai` and `security` channels) |
 | PHPUnit | 11.5 | Unit and functional API tests |
 
