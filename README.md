@@ -8,7 +8,7 @@
 ![PHP](https://img.shields.io/badge/PHP-%E2%89%A5_8.2-777BB4?logo=php&logoColor=white)
 ![three.js](https://img.shields.io/badge/three.js-0.180-000000?logo=threedotjs&logoColor=white)
 ![TypeScript](https://img.shields.io/badge/TypeScript-6.0-3178C6?logo=typescript&logoColor=white)
-![Claude](https://img.shields.io/badge/AI-Claude_(Anthropic)-D97757)
+![AI](https://img.shields.io/badge/AI-LLM_API-D97757)
 
 ---
 
@@ -39,7 +39,7 @@
 
 **DevDhia** presents a software development company — 50 people across 11 departments (Leadership, Project Management, Web, Mobile, Desktop, Games, Design & Art, Quality Assurance, Infrastructure, Marketing & Sales and Administration) — as a living isometric building rendered in real time with three.js.
 
-Visitors explore three floors and fifteen rooms, meet every team member through animated characters with name badges, read live figures on the wall screens, browse the services and case studies, ask questions to an AI assistant, and send a project request that is confirmed by e-mail and analysed by Claude in the background for the sales team.
+Visitors explore three floors and fifteen rooms, meet every team member through animated characters with name badges, read live figures on the wall screens, browse the services and case studies, ask questions to an AI assistant, and send a project request that is confirmed by e-mail and analysed by an AI model in the background for the sales team.
 
 Behind the scenes, a role-based back-office — protected by two-factor authentication for administrators — manages project requests, the team, the rooms, case studies and testimonials, contact details, AI settings and budgets, traffic statistics and a 16-episode video series with a shot-by-shot script editor, AI writing assistance, a 9:16 reel player and a frame-exact MP4 exporter.
 
@@ -77,7 +77,7 @@ The whole interface is in English. Seed content — departments, head-counts, th
 - **SEO** — per-route title, description, robots, canonical, Open Graph and Twitter tags, an Open Graph image, JSON-LD organisation data, and API-generated `sitemap.xml` (including published case studies) and `robots.txt`.
 - **Privacy-friendly analytics** — anonymous daily page counts with a salted hash that rotates daily; no cookies; Do-Not-Track and Global Privacy Control respected.
 
-### AI features (Claude, Anthropic)
+### AI features
 
 | Feature | Output | Safeguards |
 |---|---|---|
@@ -87,7 +87,7 @@ The whole interface is in English. Seed content — departments, head-counts, th
 | Caption | Instagram caption + hashtags | Length-limited, hashtags normalised |
 | Hooks | 6 hooks with the reason each one stops the scroll | Applied one by one by the editor |
 
-Every Claude call goes through a single client with a configurable timeout, two retries on transient errors, mapped error codes (`ai_timeout`, `ai_rate_limited`, `ai_overloaded`, …), structured logs on a dedicated `ai` channel, and a **daily cost budget** (USD, estimated from token usage) after which AI calls are refused until the next day. Usage and cost are recorded per day and per feature.
+Every AI call goes through a single client with a configurable timeout, two retries on transient errors, mapped error codes (`ai_timeout`, `ai_rate_limited`, `ai_overloaded`, …), structured logs on a dedicated `ai` channel, and a **daily cost budget** (USD, estimated from token usage) after which AI calls are refused until the next day. Usage and cost are recorded per day and per feature.
 
 ### Back-office
 
@@ -124,7 +124,7 @@ Every Claude call goes through a single client with a configurable timeout, two 
 | Symfony | 7.4 LTS | HTTP kernel, Security, Validator, Serializer, RateLimiter, Mailer, Messenger, Scheduler, Console |
 | Doctrine ORM / Migrations | 3.8 / 3.7 bundle | Persistence and a portable schema migration |
 | SQLite / PostgreSQL | — / 17 | Development and test database / production database |
-| Anthropic PHP SDK | 1.25 | Claude API client (structured outputs, server-side fallback) |
+| Anthropic PHP SDK | 1.25 | LLM API client (structured outputs, server-side fallback) |
 | spomky-labs/otphp | 11.6 | TOTP two-factor authentication |
 | Monolog | 4.1 bundle | Logging (`ai` and `security` channels) |
 | PHPUnit | 11.5 | Unit and functional API tests |
@@ -192,7 +192,7 @@ flowchart LR
         W["Messenger worker<br/>+ scheduler"]
         D[("PostgreSQL<br/>SQLite in dev")]
     end
-    C["Claude API<br/>(Anthropic)"]
+    C["LLM API<br/>(Anthropic)"]
     T["Cloudflare<br/>Turnstile"]
     M["SMTP server"]
 
@@ -456,8 +456,8 @@ Secrets belong only in environment variables or `backend/.env.local`; `.env.loca
 | `MAILER_DSN` / `MAILER_FROM` | `file://default` | Mailer transport (`file://` writes `.eml` files in development) and sender |
 | `MESSENGER_TRANSPORT_DSN` | `doctrine://default` | Queue for e-mails and AI triage |
 | `TURNSTILE_SITE_KEY` / `TURNSTILE_SECRET_KEY` | Cloudflare test keys | CAPTCHA on public forms; verification fails closed |
-| `AI_MODEL` | `claude-opus-5-5` | Default Claude model (also selectable in *Settings*) |
-| `AI_TIMEOUT_SECONDS` | `60` | Timeout of one Claude call |
+| `AI_MODEL` | see `.env.example` | Default AI model (also selectable in *Settings*) |
+| `AI_TIMEOUT_SECONDS` | `60` | Timeout of one AI call |
 | `ANTHROPIC_API_KEY` | — | Optional; a key saved in *Settings* takes precedence |
 | `CONTACT_EMAIL` / `CONTACT_WHATSAPP` / `CONTACT_LINKEDIN` | — | Initial contact details seeded by `app:install`, then edited in *Settings* |
 | `PRIVACY_VERSION` | `2026-12-02` | Privacy-policy version stored with each consent |
